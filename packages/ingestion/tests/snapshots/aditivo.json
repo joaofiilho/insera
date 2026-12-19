@@ -1,0 +1,44 @@
+[
+  {
+    "ordinal": 0,
+    "content": "PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 042/2026 As partes qualificadas no contrato original resolvem celebrar o presente termo aditivo, mediante as condições a seguir.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [],
+    "chunk_type": "text",
+    "token_count": 47
+  },
+  {
+    "ordinal": 1,
+    "content": "1. DO OBJETO\nProrrogar o prazo de vigência do contrato original por mais 12 (doze) meses.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "1. DO OBJETO"
+    ],
+    "chunk_type": "text",
+    "token_count": 25
+  },
+  {
+    "ordinal": 2,
+    "content": "2. DO VALOR\nO valor mensal passa a ser de R$ 47.700,00, já aplicado o reajuste pelo IPCA.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "2. DO VALOR"
+    ],
+    "chunk_type": "text",
+    "token_count": 25
+  },
+  {
+    "ordinal": 3,
+    "content": "3. DA RATIFICAÇÃO\nFicam ratificadas as demais cláusulas do contrato original não alteradas.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "3. DA RATIFICAÇÃO"
+    ],
+    "chunk_type": "text",
+    "token_count": 26
+  }
+]

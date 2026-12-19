@@ -12,15 +12,21 @@ from __future__ import annotations
 
 import os
 import uuid
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator, Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
+import httpx
 import psycopg
 import pytest
 from alembic import command
 from alembic.config import Config
+from fastapi import FastAPI
+from insera_api import create_app
+from insera_api.keys import generate_api_key
+from insera_api.settings import ApiSettings
 from insera_db import create_engine
+from insera_storage import MemoryObjectStore
 from psycopg import sql
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncEngine
@@ -31,7 +37,7 @@ ADMIN_URL = os.environ.get(
 OWNER_ROLE = "insera_test_owner"
 APP_ROLE = "insera_test_app"
 PASSWORD = "insera-test-only"
-ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
+ALEMBIC_INI = Path(__file__).resolve().parents[3] / "db" / "alembic.ini"
 
 
 def _libpq(url: str) -> str:
@@ -164,3 +170,84 @@ async def admin_engine(database: DatabaseUnderTest) -> AsyncIterator[AsyncEngine
     engine = create_engine(database.admin_url, pool_size=1)
     yield engine
     await engine.dispose()
+
+
+def owner_connect(database: DatabaseUnderTest) -> psycopg.Connection[tuple[object, ...]]:
+    """Conexão como dono do schema: ignora RLS (sem FORCE). Só para preparar cenários."""
+    return psycopg.connect(_libpq(database.owner_url), autocommit=True)
+
+
+@pytest.fixture
+def new_tenant(database: DatabaseUnderTest) -> Callable[[], uuid.UUID]:
+    """Cria um tenant novo por chamada, para testes que gravam dados."""
+
+    def make() -> uuid.UUID:
+        tenant = uuid.uuid4()
+        with owner_connect(database) as conn:
+            conn.execute(
+                "INSERT INTO tenants (id, slug, name) VALUES (%s, %s, %s)",
+                (tenant, f"t-{tenant.hex[:12]}", "Tenant de teste"),
+            )
+        return tenant
+
+    return make
+
+
+@pytest.fixture
+def empty_queue(database: DatabaseUnderTest) -> None:
+    """Esvazia a fila global, para que o worker só veja os jobs do próprio teste."""
+    with owner_connect(database) as conn:
+        conn.execute("DELETE FROM jobs")
+
+
+# API ------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class TenantKey:
+    tenant_id: uuid.UUID
+    key: str
+
+    @property
+    def headers(self) -> dict[str, str]:
+        return {"Authorization": f"Bearer {self.key}"}
+
+
+@pytest.fixture
+def make_key(
+    database: DatabaseUnderTest, new_tenant: Callable[[], uuid.UUID]
+) -> Callable[..., TenantKey]:
+    def make(
+        tenant: uuid.UUID | None = None,
+        scopes: tuple[str, ...] = ("ingest", "query"),
+        revoked: bool = False,
+    ) -> TenantKey:
+        tenant = tenant or new_tenant()
+        new = generate_api_key()
+        with owner_connect(database) as conn:
+            conn.execute(
+                "INSERT INTO api_keys (tenant_id, prefix, key_hash, scopes, revoked_at)"
+                " VALUES (%s, %s, %s, %s, CASE WHEN %s THEN now() END)",
+                (tenant, new.prefix, new.key_hash, list(scopes), revoked),
+            )
+        return TenantKey(tenant, new.key)
+
+    return make
+
+
+@pytest.fixture
+def store() -> MemoryObjectStore:
+    return MemoryObjectStore()
+
+
+@pytest.fixture
+def app(database: DatabaseUnderTest, app_engine: AsyncEngine, store: MemoryObjectStore) -> FastAPI:
+    settings = ApiSettings(database_url=database.app_url, max_upload_mb=2)
+    return create_app(settings, app_engine, store)
+
+
+@pytest.fixture
+async def client(app: FastAPI) -> AsyncIterator[httpx.AsyncClient]:
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        yield c

@@ -1,0 +1,16 @@
+[project]
+name = "insera-storage"
+version = "0.1.0"
+description = "Object storage S3/R2 com escopo de tenant"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.45.5",
+    "insera-core",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/insera_storage"]
