@@ -12,11 +12,10 @@ import uuid
 import pytest
 from insera_core import TenantContext
 from insera_db import UnsafeDatabaseRoleError, tenant_transaction, verify_app_role
+from insera_testing import DatabaseUnderTest
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, IntegrityError, ProgrammingError
 from sqlalchemy.ext.asyncio import AsyncEngine
-
-from .conftest import DatabaseUnderTest
 
 
 async def _documents(engine: AsyncEngine, tenant: uuid.UUID) -> list[str]:

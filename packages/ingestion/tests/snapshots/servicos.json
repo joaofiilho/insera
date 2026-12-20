@@ -1,0 +1,205 @@
+[
+  {
+    "ordinal": 0,
+    "content": "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA\nPelo presente instrumento particular, de um lado ACME INDÚSTRIA S.A., inscrita no CNPJ sob o nº 12.345.678/0001-90, doravante denominada CONTRATANTE, e de outro lado BETA SISTEMAS LTDA., inscrita no CNPJ sob o nº 98.765.432/0001-10, doravante denominada CONTRATADA, têm entre si justo e contratado o que segue.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA"
+    ],
+    "chunk_type": "text",
+    "token_count": 100
+  },
+  {
+    "ordinal": 1,
+    "content": "CLÁUSULA PRIMEIRA – DO OBJETO\nO objeto deste contrato é a prestação de serviços de sustentação do sistema de gestão documental da CONTRATANTE, conforme especificações do Anexo I.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA PRIMEIRA – DO OBJETO"
+    ],
+    "chunk_type": "text",
+    "token_count": 50
+  },
+  {
+    "ordinal": 2,
+    "content": "CLÁUSULA SEGUNDA – DO PRAZO DE VIGÊNCIA\nO presente contrato vigorará pelo prazo de 24 (vinte e quatro) meses, contados da data de sua assinatura, podendo ser prorrogado mediante termo aditivo.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA SEGUNDA – DO PRAZO DE VIGÊNCIA"
+    ],
+    "chunk_type": "text",
+    "token_count": 54
+  },
+  {
+    "ordinal": 3,
+    "content": "CLÁUSULA TERCEIRA – DO PREÇO E DO REAJUSTE\nPelos serviços, a CONTRATANTE pagará à CONTRATADA o valor mensal de R$ 45.000,00 (quarenta e cinco mil reais), conforme a tabela abaixo.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA TERCEIRA – DO PREÇO E DO REAJUSTE"
+    ],
+    "chunk_type": "text",
+    "token_count": 50
+  },
+  {
+    "ordinal": 4,
+    "content": "| Item | Descrição | Valor mensal |\n|---|---|---|\n| 1 | Sustentação nível 1 | R$ 20.000,00 |\n| 2 | Sustentação nível 2 | R$ 15.000,00 |\n| 3 | Gestão de incidentes | R$ 10.000,00 |",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA TERCEIRA – DO PREÇO E DO REAJUSTE"
+    ],
+    "chunk_type": "table",
+    "token_count": 50
+  },
+  {
+    "ordinal": 5,
+    "content": "3.1. Os valores serão reajustados anualmente pela variação do IPCA/IBGE.\n3.2. O pagamento será efetuado até o 10º (décimo) dia útil do mês subsequente ao da prestação dos serviços, mediante apresentação da nota fiscal.",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA TERCEIRA – DO PREÇO E DO REAJUSTE"
+    ],
+    "chunk_type": "text",
+    "token_count": 61
+  },
+  {
+    "ordinal": 6,
+    "content": "CLÁUSULA QUARTA – DAS OBRIGAÇÕES DA CONTRATADA\nA CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.\n4.1. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica",
+    "page_start": 1,
+    "page_end": 1,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA QUARTA – DAS OBRIGAÇÕES DA CONTRATADA"
+    ],
+    "chunk_type": "text",
+    "token_count": 495
+  },
+  {
+    "ordinal": 7,
+    "content": "A CONTRATADA deverá manter equipe técnica\nqualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.\n4.2. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.",
+    "page_start": 1,
+    "page_end": 2,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA QUARTA – DAS OBRIGAÇÕES DA CONTRATADA"
+    ],
+    "chunk_type": "text",
+    "token_count": 314
+  },
+  {
+    "ordinal": 8,
+    "content": "Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.\n4.3. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.",
+    "page_start": 2,
+    "page_end": 2,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA QUARTA – DAS OBRIGAÇÕES DA CONTRATADA"
+    ],
+    "chunk_type": "text",
+    "token_count": 347
+  },
+  {
+    "ordinal": 9,
+    "content": "CLÁUSULA QUINTA – DO NÍVEL DE SERVIÇO (SLA)\n5.1. Incidentes de severidade 1 deverão ser atendidos em até 2 (duas) horas e solucionados em até 8 (oito) horas corridas.\nParágrafo único. O descumprimento do SLA sujeitará a CONTRATADA a desconto de 2% (dois por cento) sobre o valor mensal por ocorrência, limitado a 10% (dez por cento).",
+    "page_start": 2,
+    "page_end": 2,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA QUINTA – DO NÍVEL DE SERVIÇO (SLA)"
+    ],
+    "chunk_type": "text",
+    "token_count": 93
+  },
+  {
+    "ordinal": 10,
+    "content": "CLÁUSULA SEXTA – DA RESCISÃO\nA rescisão imotivada por qualquer das partes exigirá aviso prévio de 60 (sessenta) dias e sujeitará a parte que lhe der causa à multa rescisória equivalente a 3 (três) mensalidades vigentes.",
+    "page_start": 2,
+    "page_end": 2,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA SEXTA – DA RESCISÃO"
+    ],
+    "chunk_type": "text",
+    "token_count": 61
+  },
+  {
+    "ordinal": 11,
+    "content": "CLÁUSULA SÉTIMA – DA CONFIDENCIALIDADE\n7.1. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.\n7.2. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5",
+    "page_start": 2,
+    "page_end": 2,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA SÉTIMA – DA CONFIDENCIALIDADE"
+    ],
+    "chunk_type": "text",
+    "token_count": 320
+  },
+  {
+    "ordinal": 12,
+    "content": "Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5\n(cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.",
+    "page_start": 2,
+    "page_end": 3,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA SÉTIMA – DA CONFIDENCIALIDADE"
+    ],
+    "chunk_type": "text",
+    "token_count": 346
+  },
+  {
+    "ordinal": 13,
+    "content": "CLÁUSULA OITAVA – DA PROTEÇÃO DE DADOS PESSOAIS\n8.1. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.",
+    "page_start": 3,
+    "page_end": 3,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA OITAVA – DA PROTEÇÃO DE DADOS PESSOAIS"
+    ],
+    "chunk_type": "text",
+    "token_count": 327
+  },
+  {
+    "ordinal": 14,
+    "content": "Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.\n8.2. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.",
+    "page_start": 3,
+    "page_end": 3,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA OITAVA – DA PROTEÇÃO DE DADOS PESSOAIS"
+    ],
+    "chunk_type": "text",
+    "token_count": 347
+  },
+  {
+    "ordinal": 15,
+    "content": "Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.\n8.3. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de segurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis. A CONTRATADA deverá manter equipe técnica qualificada durante toda a vigência deste instrumento, observadas as normas de\nsegurança da informação da CONTRATANTE. Eventuais substituições de profissionais serão comunicadas por escrito com antecedência mínima de 5 (cinco) dias úteis.",
+    "page_start": 3,
+    "page_end": 4,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA OITAVA – DA PROTEÇÃO DE DADOS PESSOAIS"
+    ],
+    "chunk_type": "text",
+    "token_count": 347
+  },
+  {
+    "ordinal": 16,
+    "content": "CLÁUSULA NONA – DO FORO\nFica eleito o foro da Comarca de São Paulo/SP para dirimir quaisquer dúvidas oriundas deste contrato, com renúncia a qualquer outro, por mais privilegiado que seja.",
+    "page_start": 4,
+    "page_end": 4,
+    "section_path": [
+      "CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA",
+      "CLÁUSULA NONA – DO FORO"
+    ],
+    "chunk_type": "text",
+    "token_count": 53
+  }
+]

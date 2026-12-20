@@ -23,8 +23,12 @@ jobs:
           --health-retries 30
     env:
       INSERA_TEST_ADMIN_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
+      # No CI o teste de OCR roda sempre; localmente é pulado sem Tesseract.
+      INSERA_REQUIRE_OCR: "1"
     steps:
       - uses: actions/checkout@v4
+      - name: Tesseract (OCR de fallback)
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr tesseract-ocr-por
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
@@ -33,5 +37,7 @@ jobs:
         run: uv run ruff check . && uv run ruff format --check .
       - name: Typecheck
         run: uv run mypy
-      - name: Testes (inclui isolamento entre tenants)
+      - name: Regras de dependência entre pacotes
+        run: uv run lint-imports
+      - name: Testes (isolamento entre tenants, ingestão, API e worker)
         run: uv run pytest -q

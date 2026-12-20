@@ -27,6 +27,14 @@ services:
     volumes:
       - miniodata:/data
 
+  # Cria o bucket local uma vez e sai.
+  minio-setup:
+    image: minio/mc:latest
+    depends_on: [minio]
+    entrypoint: >
+      sh -c "until mc alias set local http://minio:9000 insera insera-dev-only; do sleep 1; done;
+             mc mb --ignore-existing local/insera-documents"
+
 volumes:
   pgdata:
   miniodata:
