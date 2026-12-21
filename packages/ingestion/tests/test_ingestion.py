@@ -43,7 +43,10 @@ def _parse(path: Path) -> ParsedDocument:
 
 
 def _snapshot(name: str, chunks: list[Chunk]) -> None:
-    data = [{k: v for k, v in dataclasses.asdict(c).items() if k != "content_hash"} for c in chunks]
+    data = [
+        {k: v for k, v in dataclasses.asdict(c).items() if k not in ("content_hash", "context")}
+        for c in chunks
+    ]
     path = SNAPSHOTS / f"{name}.json"
     rendered = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if UPDATE or not path.exists():
@@ -460,3 +463,13 @@ def test_sparse_page_keeps_native_text_when_ocr_sees_less(tmp_path: Path) -> Non
     assert ocr.calls == [0]
     assert doc.metadata["ocr_pages"] == []
     assert _lines(doc).strip()
+
+
+def test_every_chunk_carries_the_document_opening(tmp_path: Path) -> None:
+    chunks = StructuralChunker().chunk(PlumberPdfParser().parse(contracts.aditivo(tmp_path)))
+    contexts = {c.context for c in chunks}
+    assert len(contexts) == 1
+    opening = contexts.pop()
+    assert opening.startswith("PRIMEIRO TERMO ADITIVO AO CONTRATO Nº 042/2026")
+    assert len(opening) <= 500
+    assert "Início do documento: " + opening in contextual_text(chunks[-1], "aditivo.pdf")

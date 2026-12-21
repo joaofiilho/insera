@@ -8,6 +8,8 @@ dependencies = [
     "insera-db",
     "insera-storage",
     "insera-ingestion",
+    "insera-embeddings",
+    "insera-retrieval",
     "insera-api",
     "insera-worker",
 ]
@@ -20,6 +22,8 @@ insera-core = { workspace = true }
 insera-db = { workspace = true }
 insera-storage = { workspace = true }
 insera-ingestion = { workspace = true }
+insera-embeddings = { workspace = true }
+insera-retrieval = { workspace = true }
 insera-api = { workspace = true }
 insera-worker = { workspace = true }
 insera-testing = { workspace = true }
@@ -60,6 +64,8 @@ packages = [
     "insera_db",
     "insera_storage",
     "insera_ingestion",
+    "insera_embeddings",
+    "insera_retrieval",
     "insera_api",
     "insera_worker",
     "insera_testing",
@@ -74,6 +80,8 @@ ignore_missing_imports = true
 include_external_packages = true
 root_packages = [
     "insera_core",
+    "insera_embeddings",
+    "insera_retrieval",
     "insera_db",
     "insera_storage",
     "insera_ingestion",
@@ -89,6 +97,8 @@ forbidden_modules = [
     "insera_db",
     "insera_storage",
     "insera_ingestion",
+    "insera_embeddings",
+    "insera_retrieval",
     "insera_api",
     "insera_worker",
     "sqlalchemy",
@@ -104,9 +114,15 @@ source_modules = ["insera_ingestion"]
 forbidden_modules = ["insera_db", "insera_storage", "insera_api", "insera_worker", "sqlalchemy", "boto3"]
 
 [[tool.importlinter.contracts]]
+name = "retrieval não conhece o adaptador de embeddings nem os apps"
+type = "forbidden"
+source_modules = ["insera_retrieval"]
+forbidden_modules = ["insera_embeddings", "insera_api", "insera_worker", "insera_ingestion"]
+
+[[tool.importlinter.contracts]]
 name = "bibliotecas não importam apps"
 type = "forbidden"
-source_modules = ["insera_db", "insera_storage", "insera_ingestion"]
+source_modules = ["insera_db", "insera_storage", "insera_ingestion", "insera_embeddings"]
 forbidden_modules = ["insera_api", "insera_worker"]
 
 [[tool.importlinter.contracts]]

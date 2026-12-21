@@ -17,7 +17,7 @@ import math
 import re
 import statistics
 from collections.abc import Callable, Iterator, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from insera_core import Chunk, ChunkType
 
@@ -315,7 +315,8 @@ class StructuralChunker:
                     ):
                         add(_Piece(sentence, unit.page))
         flush(carry_overlap=False)
-        return chunks
+        context = document_context(chunks)
+        return [replace(c, context=context) for c in chunks]
 
 
 def _pack(sentences: Sequence[str], limit: int, count: TokenCounter) -> Iterator[str]:
@@ -360,6 +361,20 @@ def _join(lines: Sequence[str]) -> str:
     return out
 
 
+CONTEXT_CHARS = 500
+
+
+def document_context(chunks: Sequence[Chunk]) -> str:
+    """Abertura do documento, onde contratos trazem número, partes e objeto.
+
+    Determinístico e sem custo; um resumo gerado por LLM é a evolução possível.
+    """
+    text = " ".join(" ".join(c.content.split()) for c in chunks[:5])
+    if len(text) <= CONTEXT_CHARS:
+        return text
+    return text[:CONTEXT_CHARS].rsplit(" ", 1)[0]
+
+
 def contextual_text(chunk: Chunk, document_name: str) -> str:
     """Texto enviado ao modelo de embedding: cabeçalho contextual + conteúdo.
 
@@ -367,6 +382,8 @@ def contextual_text(chunk: Chunk, document_name: str) -> str:
     ("qual a multa do contrato X?") sem poluir o texto exibido na citação.
     """
     header = [f"Documento: {document_name}"]
+    if chunk.context:
+        header.append("Início do documento: " + chunk.context)
     if chunk.section_path:
         header.append("Seção: " + " > ".join(chunk.section_path))
     return "\n".join(header) + "\n\n" + chunk.content

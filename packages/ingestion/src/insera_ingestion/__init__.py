@@ -5,6 +5,7 @@ from insera_ingestion.chunker import (
     StructuralChunker,
     approx_tokens,
     contextual_text,
+    document_context,
     split_sentences,
 )
 from insera_ingestion.model import Line, ParsedDocument, ParsedPage, ParseError, Table
@@ -26,5 +27,6 @@ __all__ = [
     "TesseractOcr",
     "approx_tokens",
     "contextual_text",
+    "document_context",
     "split_sentences",
 ]

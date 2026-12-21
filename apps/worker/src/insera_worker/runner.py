@@ -14,7 +14,14 @@ from collections.abc import Callable
 from datetime import timedelta
 from uuid import UUID
 
-from insera_core import DocumentStatus, Job, JobQueue, TenantContext
+from insera_core import (
+    DocumentStatus,
+    EmbeddingError,
+    Job,
+    JobKind,
+    JobQueue,
+    TenantContext,
+)
 from insera_db import set_status, tenant_transaction
 from insera_ingestion import ParseError
 from sqlalchemy.ext.asyncio import AsyncEngine
@@ -66,7 +73,7 @@ class Worker:
     async def _handle_failure(self, job: Job, exc: Exception) -> None:
         message = _readable(exc)
         permanent = isinstance(exc, PermanentJobError) or (
-            isinstance(exc, ParseError) and exc.permanent
+            isinstance(exc, ParseError | EmbeddingError) and exc.permanent
         )
         if permanent or job.attempts >= self.max_attempts:
             log.warning("job falhou", extra={"job_id": job.id, "error": message}, exc_info=exc)
@@ -87,6 +94,9 @@ class Worker:
             )
 
     async def _mark_document(self, job: Job, status: DocumentStatus, error: str) -> None:
+        # Falha de backfill não invalida um documento que já está indexado.
+        if job.kind is not JobKind.INGEST_DOCUMENT:
+            return
         raw = job.payload.get("document_id")
         try:
             document_id = UUID(str(raw))

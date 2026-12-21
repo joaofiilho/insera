@@ -7,6 +7,7 @@ import logging
 import signal
 
 from insera_db import PostgresJobQueue, create_engine, verify_app_role
+from insera_embeddings import VoyageEmbeddings
 from insera_ingestion import PlumberPdfParser, TesseractOcr
 from insera_storage import S3ObjectStore, S3Settings
 
@@ -34,10 +35,19 @@ async def _main() -> None:
             secret_access_key=settings.s3_secret_access_key,
         )
     )
+    embedder = None
+    if settings.embeddings_enabled and settings.voyage_api_key:
+        embedder = VoyageEmbeddings(
+            settings.voyage_api_key.get_secret_value(),
+            model=settings.embedding_model,
+            max_batch_tokens=settings.embedding_batch_tokens,
+        )
+    else:
+        log.warning("embeddings desligados: documentos terão só busca lexical")
     worker = Worker(
         engine,
         PostgresJobQueue(engine),
-        IngestionPipeline(engine, store, PlumberPdfParser(ocr)),
+        IngestionPipeline(engine, store, PlumberPdfParser(ocr), embedder=embedder),
         max_attempts=settings.max_attempts,
         backoff_base_seconds=settings.backoff_base_seconds,
         lease=settings.lease,
@@ -54,6 +64,8 @@ async def _main() -> None:
             max_idle_interval=settings.max_idle_interval_seconds,
         )
     finally:
+        if embedder is not None:
+            await embedder.aclose()
         await engine.dispose()
 
 

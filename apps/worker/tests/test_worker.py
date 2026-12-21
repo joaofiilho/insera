@@ -4,18 +4,19 @@ from __future__ import annotations
 
 import asyncio
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
 import httpx
 import pytest
-from insera_core import TenantContext
+from insera_api.admin import backfill_embeddings
+from insera_core import EmbeddingError, TenantContext
 from insera_db import PostgresJobQueue, tenant_transaction
 from insera_ingestion import ParsedDocument, PlumberPdfParser, StructuralChunker, TesseractOcr
 from insera_storage import MemoryObjectStore
-from insera_testing import DatabaseUnderTest, contracts, owner_connect
+from insera_testing import DatabaseUnderTest, FakeEmbeddings, contracts, owner_connect
 from insera_worker import IngestionPipeline, Worker, backoff
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
@@ -348,3 +349,79 @@ def test_backoff_is_exponential_with_bounded_jitter() -> None:
     assert backoff(2, 30, rand=lambda: 0.5) == timedelta(seconds=60)
     assert backoff(3, 30, rand=lambda: 0.0) == timedelta(seconds=96)
     assert backoff(3, 30, rand=lambda: 1.0) == timedelta(seconds=144)
+
+
+# Embeddings -----------------------------------------------------------------
+
+
+class BrokenEmbeddings(FakeEmbeddings):
+    async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        raise EmbeddingError("Voyage respondeu HTTP 401", permanent=True)
+
+
+def _embedding_state(database: DatabaseUnderTest, document_id: str) -> tuple[str, int, int]:
+    with owner_connect(database) as conn:
+        row = conn.execute(
+            "SELECT d.status, count(c.id), count(c.embedding) FROM documents d"
+            " LEFT JOIN chunks c ON c.tenant_id = d.tenant_id AND c.document_id = d.id"
+            " WHERE d.id = %s GROUP BY d.status",
+            (document_id,),
+        ).fetchone()
+    assert row is not None
+    status, total, embedded = row
+    return str(status), int(str(total)), int(str(embedded))
+
+
+def _embed_worker(engine: AsyncEngine, store: MemoryObjectStore, embedder: Any) -> Worker:
+    pipeline = IngestionPipeline(engine, store, PlumberPdfParser(), embedder=embedder)
+    return Worker(engine, PostgresJobQueue(engine), pipeline)
+
+
+async def _drain(worker: Worker) -> None:
+    while await worker.run_once() is not None:
+        pass
+
+
+async def test_ingestion_embeds_with_context_header(
+    client: httpx.AsyncClient,
+    make_key: Callable[..., Any],
+    store: MemoryObjectStore,
+    app_engine: AsyncEngine,
+    database: DatabaseUnderTest,
+    tmp_path: Path,
+) -> None:
+    pdf = contracts.servicos(tmp_path)
+    document_id = await _upload(client, make_key(), pdf)
+    embedder = FakeEmbeddings()
+    await _embed_worker(app_engine, store, embedder).run_once()
+    status, total, embedded = _embedding_state(database, document_id)
+    assert status == "indexed" and total == embedded > 0
+    assert embedder.document_calls[0][0].startswith("Documento: servicos.pdf")
+
+
+async def test_backfill_job_fills_vectors_and_failure_keeps_document_indexed(
+    client: httpx.AsyncClient,
+    make_key: Callable[..., Any],
+    store: MemoryObjectStore,
+    app_engine: AsyncEngine,
+    database: DatabaseUnderTest,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    pdf = contracts.servicos(tmp_path)
+    key = make_key()
+    document_id = await _upload(client, key, pdf)
+    await _embed_worker(app_engine, store, None).run_once()
+    assert _embedding_state(database, document_id)[2] == 0
+
+    monkeypatch.setenv("INSERA_DATABASE_OWNER_URL", database.owner_url)
+    backfill_embeddings("fake-embed")
+    backfill_embeddings("fake-embed")  # não duplica job já na fila
+    # O backfill é global: documentos de outros testes também entram na fila.
+    await _drain(_embed_worker(app_engine, store, BrokenEmbeddings()))
+    assert _embedding_state(database, document_id)[0::2] == ("indexed", 0)
+
+    backfill_embeddings("fake-embed")
+    await _drain(_embed_worker(app_engine, store, FakeEmbeddings()))
+    status, total, embedded = _embedding_state(database, document_id)
+    assert status == "indexed" and total == embedded > 0
