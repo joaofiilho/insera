@@ -120,7 +120,7 @@ async def test_upload_to_indexed_end_to_end(
     assert len(hit) == 1
     assert hit[0].section_path[-1] == "CLÁUSULA SEXTA – DA RESCISÃO"
     assert meta["ingestion"]["chunks"] == len(expected)
-    assert meta["ingestion"]["parser"] == "pdfplumber-2"
+    assert meta["ingestion"]["parser"] == "pdfplumber-3"
 
     # Outro tenant não enxerga os chunks.
     async with tenant_transaction(app_engine, TenantContext(beta.tenant_id)) as conn:

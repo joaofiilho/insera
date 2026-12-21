@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 from typing import Protocol
@@ -26,6 +27,10 @@ class TesseractOcr:
     def __init__(self, lang: str = "por", dpi: int = 300) -> None:
         self.lang = lang
         self.dpi = dpi
+        # O Tesseract usa OpenMP e, em container com poucos núcleos, as threads
+        # disputam CPU e a chamada chega a travar. O worker já paraleliza por
+        # processo, então uma thread por chamada é o suficiente.
+        os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 
     def available(self) -> bool:
         if shutil.which("tesseract") is None:

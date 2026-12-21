@@ -377,3 +377,86 @@ def test_scanned_page_with_only_a_side_stamp_goes_to_ocr(tmp_path: Path) -> None
     # O carimbo é visível na imagem renderizada, então o OCR pode lê-lo; o que não pode
     # acontecer é ele entrar invertido, vindo da camada de texto nativa.
     assert "ADNANREF" not in text and "odanissA" not in text
+
+
+class _FakeOcr:
+    """OCR de mentira: devolve um texto fixo e registra as páginas consultadas."""
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+        self.calls: list[int] = []
+
+    def available(self) -> bool:
+        return True
+
+    def page_text(self, pdf_path: Path, page_index: int) -> str:
+        self.calls.append(page_index)
+        return self.text
+
+
+def _outlined_body(canvas: Canvas, *, curves: int = 400) -> None:
+    """Corpo "desenhado": centenas de curvas vetoriais no lugar de texto."""
+    for i in range(curves):
+        x = 3 * 28.35 + (i % 40) * 8
+        y = A4[1] - 4 * 28.35 - (i // 40) * 12
+        path = canvas.beginPath()
+        path.moveTo(x, y)
+        path.curveTo(x + 2, y + 6, x + 5, y + 6, x + 7, y)
+        canvas.drawPath(path, stroke=1, fill=0)
+
+
+def _bottom_stamp(canvas: Canvas) -> None:
+    canvas.setFont("Helvetica", 7)
+    canvas.drawString(
+        3 * 28.35, 2 * 28.35, "Chave: 24120700054462008177181420241224 CRC: 25.5805.5192"
+    )
+
+
+def test_page_with_outlined_body_and_native_stamp_goes_to_ocr(tmp_path: Path) -> None:
+    """Texto convertido em curvas: só o carimbo (~50 caracteres) é texto nativo.
+
+    O limite absoluto de ``min_chars`` não disparava o OCR e o corpo do contrato
+    ficava de fora do índice, sem nenhum erro.
+    """
+
+    def draw(c: Canvas) -> None:
+        _outlined_body(c)
+        _bottom_stamp(c)
+
+    body = "O contrato tem por objeto a prestação de serviços de coleta e transporte.\n" * 6
+    ocr = _FakeOcr("CLÁUSULA PRIMEIRA - DO OBJETO\n" + body)
+    doc = PlumberPdfParser(ocr).parse(_pdf(tmp_path / "curves.pdf", draw))
+    assert ocr.calls == [0]
+    assert doc.metadata["ocr_pages"] == [1]
+    assert "prestação de serviços" in _lines(doc)
+
+
+def test_page_with_curves_but_real_native_text_is_not_ocred(tmp_path: Path) -> None:
+    def draw(c: Canvas) -> None:
+        _outlined_body(c)
+        c.setFont("Helvetica", 10)
+        for i in range(14):  # texto de sobra: acima do limite de página esparsa
+            c.drawString(
+                3 * 28.35,
+                80 + i * 14,
+                f"Cláusula {i}: as partes ajustam as condições gerais da contratação.",
+            )
+
+    ocr = _FakeOcr("lixo")
+    doc = PlumberPdfParser(ocr).parse(_pdf(tmp_path / "rich.pdf", draw))
+    assert ocr.calls == []
+    assert doc.metadata["ocr_pages"] == []
+
+
+def test_sparse_page_keeps_native_text_when_ocr_sees_less(tmp_path: Path) -> None:
+    """Página suspeita, mas o OCR não enxerga mais que o texto nativo: o nativo fica."""
+
+    def draw(c: Canvas) -> None:
+        _outlined_body(c)
+        _draw_body(c)
+
+    ocr = _FakeOcr("x")
+    doc = PlumberPdfParser(ocr).parse(_pdf(tmp_path / "sparse.pdf", draw))
+    assert ocr.calls == [0]
+    assert doc.metadata["ocr_pages"] == []
+    assert _lines(doc).strip()
