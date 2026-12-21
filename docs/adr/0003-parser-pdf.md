@@ -66,3 +66,24 @@ de PDF que o parser inicial (pdfplumber-1) indexava como texto válido. Em 20 co
 Limitações conhecidas: palavras coladas quando o PDF tem espaçamento mínimo entre elas
 ("MileTrezentoseOitenta" em um dos contratos) e tabelas de uma coluna que viram chunks só
 com o cabeçalho.
+
+## Páginas com o corpo desenhado (pdfplumber-3)
+
+O gate do M1 amostrou chunks já indexados e por isso não viu conteúdo ausente: um
+contrato (RS, páginas 1 a 6) tem o corpo em curvas vetoriais (1.400 a 5.500 curvas por
+página) e só o carimbo de assinatura (~200 caracteres) como texto nativo. A condição de
+OCR exigia menos de 25 caracteres, então o corpo nunca entrou no índice, sem erro algum.
+
+Regra atual: a página é candidata a OCR quando tem menos de 300 caracteres visíveis
+(linhas e tabelas) e (a) 300 ou mais curvas, ou (b) imagem cobrindo 50% ou mais da área.
+O OCR só substitui o texto nativo quando enxerga mais que o dobro dele (ou quando o
+nativo tem menos de 25 caracteres), para não piorar páginas legítimas com logotipo ou
+desenho. Custo: páginas de assinatura e anexos gráficos passam pelo OCR sem necessidade.
+
+Tesseract roda com `OMP_THREAD_LIMIT=1`: em container com poucos núcleos, as threads do
+OpenMP disputam CPU e a chamada chega a travar.
+
+Verificação: `eval/cobertura.py` compara, por página, as palavras de um texto
+independente (poppler, ou OCR separado onde há pouco texto) com os chunks que cobrem a
+página. Deve fazer parte de todo gate de ingestão, porque amostrar o que foi indexado
+não detecta o que ficou de fora.
