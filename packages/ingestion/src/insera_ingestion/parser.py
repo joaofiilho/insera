@@ -25,7 +25,7 @@ from insera_ingestion.ocr import OcrEngine
 
 log = logging.getLogger(__name__)
 
-PARSER_VERSION = "pdfplumber-2"
+PARSER_VERSION = "pdfplumber-3"
 
 
 class PdfParser(Protocol):
@@ -66,12 +66,17 @@ class PlumberPdfParser:
                 raise ParseError(f"PDF com mais de {self.max_pages} páginas", permanent=True)
             for index, page in enumerate(pdf.pages):
                 parsed = self._parse_page(page, index + 1)
-                visible = sum(len(line.text.replace(" ", "")) for line in parsed.lines)
-                if visible < self.min_chars and not parsed.tables and page.images:
+                visible = _visible_chars(parsed)
+                needs_ocr = _needs_ocr(page, parsed, visible, self.min_chars)
+                if needs_ocr:
                     if ocr_ready:
                         assert self.ocr is not None
-                        parsed = _ocr_page(self.ocr, path, index)
-                        ocr_pages.append(index + 1)
+                        scanned = _ocr_page(self.ocr, path, index)
+                        # Página com texto nativo útil só troca se o OCR enxergar
+                        # bem mais: evita piorar páginas legítimas com logotipo.
+                        if visible < self.min_chars or _visible_chars(scanned) > 2 * visible:
+                            parsed = scanned
+                            ocr_pages.append(index + 1)
                     else:
                         ocr_skipped.append(index + 1)
                 pages.append(parsed)
@@ -205,6 +210,37 @@ def _clean_page(page: Any, min_chars: int) -> Any:
             o.get("object_type") != "char"
             or (id(o) not in drop and (not drop_rotated or o.get("upright", True)))
         )
+    )
+
+
+# Abaixo disto, uma página com muitas curvas vetoriais ou cobertura de imagem é
+# suspeita de ter o corpo desenhado (texto convertido em curvas, ou imagem com
+# carimbo nativo por cima) e não como texto extraível.
+SPARSE_TEXT_CHARS = 300
+VECTOR_HEAVY_CURVES = 300
+IMAGE_HEAVY_COVERAGE = 0.5
+
+
+def _visible_chars(parsed: ParsedPage) -> int:
+    lines = sum(len(line.text.replace(" ", "")) for line in parsed.lines)
+    return lines + sum(len(t.markdown.replace(" ", "")) for t in parsed.tables)
+
+
+def _needs_ocr(page: Any, parsed: ParsedPage, visible: int, min_chars: int) -> bool:
+    """Decide se o texto nativo da página não representa o conteúdo dela.
+
+    Dois casos: (1) praticamente sem texto e com imagem (escaneado); (2) pouco
+    texto nativo, mas a página é dominada por curvas vetoriais ou por imagem.
+    O caso 2 pegou um contrato em que o corpo era texto convertido em curvas:
+    só o carimbo de assinatura (~200 caracteres) era texto nativo, e o limite
+    absoluto de ``min_chars`` nunca disparava o OCR.
+    """
+    if visible < min_chars and not parsed.tables and page.images:
+        return True
+    if visible >= SPARSE_TEXT_CHARS:
+        return False
+    return len(page.curves) >= VECTOR_HEAVY_CURVES or (
+        bool(page.images) and _image_coverage(page) >= IMAGE_HEAVY_COVERAGE
     )
 
 

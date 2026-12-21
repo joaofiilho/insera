@@ -31,7 +31,3 @@ uv run python eval/golden/validar.py --pdfs <pasta>  # SHA-256 e trechos, com o 
 A segunda forma usa o mesmo parser e OCR da ingestão: um trecho que ela não acha
 é um trecho que o sistema também não indexa.
 
-**Falha conhecida (2026-12-21):** 5 erros em `rs-toyota` (Q04, Q12, Q19, Q24,
-Q26). O parser lê só o carimbo nativo das páginas escaneadas e não dispara o OCR,
-então o corpo do contrato não é indexado. Os trechos foram conferidos por OCR
-separado.
