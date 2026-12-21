@@ -8,11 +8,13 @@ snapshot é mudança de comportamento do chunking.
 from __future__ import annotations
 
 import dataclasses
+import io
 import json
 import os
 import re
 from pathlib import Path
 
+import pypdfium2 as pdfium
 import pytest
 from insera_core import Chunk, ChunkType
 from insera_ingestion import (
@@ -28,6 +30,9 @@ from insera_ingestion import (
 )
 from insera_ingestion.parser import strip_running_headers, table_to_markdown
 from insera_testing import contracts
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfgen.canvas import Canvas
 
 SNAPSHOTS = Path(__file__).parent / "snapshots"
 UPDATE = os.environ.get("INSERA_UPDATE_SNAPSHOTS") == "1"
@@ -274,3 +279,101 @@ def test_contextual_text_prefixes_document_and_section() -> None:
         "Seção: CONTRATO X > CLÁUSULA SEXTA – DA RESCISÃO\n\n"
         "Multa de 3 mensalidades."
     )
+
+
+# --- Defeitos de geração de PDF vistos no acervo piloto (contratos do PNCP) -----------------
+
+STAMP = "Assinado por 2 pessoas: FERNANDA MARQUES e JOAO SOUZA"
+BODY = [
+    "CLÁUSULA QUINTA - DO PREÇO",
+    "5.1. O valor total da contratação é de R$ 47.700,00, com acesso irrestrito ao posto.",
+    "5.2. A coleta ocorrerá por quinzena, sem preeminência de qualquer das partes.",
+]
+needs_ocr = pytest.mark.skipif(
+    not TesseractOcr().available() and os.environ.get("INSERA_REQUIRE_OCR") != "1",
+    reason="tesseract (por) não instalado; o CI define INSERA_REQUIRE_OCR=1",
+)
+
+
+def _side_stamp(canvas: Canvas) -> None:
+    """Carimbo de assinatura digital na margem direita, texto girado em 90 graus."""
+    canvas.saveState()
+    canvas.setFont("Helvetica-Bold", 7)
+    canvas.translate(A4[0] - 0.8 * 28.35, 3 * 28.35)
+    canvas.rotate(90)
+    canvas.drawString(0, 0, STAMP)
+    canvas.restoreState()
+
+
+def _draw_body(canvas: Canvas, *, layers: int = 1) -> None:
+    for i, line in enumerate(BODY):
+        y = A4[1] - (4 + i * 0.9) * 28.35
+        canvas.setFont("Helvetica", 10)
+        canvas.drawString(3 * 28.35, y, line)
+        if layers == 2:
+            # Segunda camada, como um OCR sobreposto ao texto nativo: outra fonte (mesmas
+            # métricas, então os glifos caminham juntos) e posição deslocada em ~0,5 pt.
+            canvas.setFont("Helvetica-Oblique", 10)
+            canvas.drawString(3 * 28.35 + 0.3, y - 0.5, line)
+
+
+def _pdf(path: Path, draw: object) -> Path:
+    canvas = Canvas(str(path), pagesize=A4, invariant=1)
+    draw(canvas)  # type: ignore[operator]
+    canvas.showPage()
+    canvas.save()
+    return path
+
+
+def _lines(doc: ParsedDocument) -> str:
+    return "\n".join(line.text for page in doc.pages for line in page.lines)
+
+
+def test_rotated_side_stamp_is_not_mixed_into_the_text(tmp_path: Path) -> None:
+    pdf = _pdf(tmp_path / "stamp.pdf", lambda c: (_draw_body(c), _side_stamp(c)))
+    text = _lines(PlumberPdfParser().parse(pdf))
+    assert "acesso irrestrito" in text and "preeminência" in text  # letras repetidas legítimas
+    assert "FERNANDA" not in text and "ADNANREF" not in text and "odanissA" not in text
+
+
+def test_duplicate_text_layer_is_collapsed(tmp_path: Path) -> None:
+    pdf = _pdf(tmp_path / "layers.pdf", lambda c: _draw_body(c, layers=2))
+    text = _lines(PlumberPdfParser().parse(pdf))
+    assert "coleta ocorrerá por quinzena" in text
+    assert "ccoolleettaa" not in text
+    assert text.count("CLÁUSULA QUINTA") == 1
+
+
+def test_legitimate_repeated_letters_survive_single_layer(tmp_path: Path) -> None:
+    pdf = _pdf(tmp_path / "single.pdf", _draw_body)
+    text = _lines(PlumberPdfParser().parse(pdf))
+    assert "acesso irrestrito" in text and "preeminência" in text
+
+
+@needs_ocr
+def test_scanned_page_with_only_a_side_stamp_goes_to_ocr(tmp_path: Path) -> None:
+    """A página é uma imagem; o único texto nativo é o carimbo lateral.
+
+    Sem tratamento, o parser considerava a página "com texto" e indexava só o carimbo,
+    perdendo o corpo do contrato.
+    """
+    source = contracts.aditivo(tmp_path)
+    pdf = pdfium.PdfDocument(str(source))
+    image = pdf[0].render(scale=200 / 72).to_pil().convert("L")
+    pdf.close()
+    buf = io.BytesIO()
+    image.save(buf, format="PNG")
+    buf.seek(0)
+
+    def draw(c: Canvas) -> None:
+        c.drawImage(ImageReader(buf), 0, 0, width=A4[0], height=A4[1])
+        _side_stamp(c)
+
+    scanned = _pdf(tmp_path / "scan-stamp.pdf", draw)
+    doc = _parse(scanned)
+    assert doc.metadata["ocr_pages"] == [1]
+    text = " ".join(c.content for c in StructuralChunker().chunk(doc))
+    assert "47.700,00" in text
+    # O carimbo é visível na imagem renderizada, então o OCR pode lê-lo; o que não pode
+    # acontecer é ele entrar invertido, vindo da camada de texto nativa.
+    assert "ADNANREF" not in text and "odanissA" not in text

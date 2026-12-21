@@ -43,3 +43,26 @@ uso em serviço de rede sem abrir o código exige a licença comercial.
   regra muda; o diff entra na revisão do PR.
 - A contagem de tokens é heurística (3,6 caracteres por token) e superestima de
   leve. O M2 troca pelo tokenizer do modelo de embedding.
+
+## Limpeza de página antes da extração (pdfplumber-2)
+
+O acervo piloto (20 contratos do PNCP, 227 páginas) mostrou três defeitos de geração
+de PDF que o parser inicial (pdfplumber-1) indexava como texto válido. Em 20 contratos,
+127 de 885 chunks tinham texto invertido e 93 tinham letras dobradas:
+
+1. **Carimbos laterais girados** (assinatura digital, número de folha): saem como linhas
+   invertidas misturadas ao corpo ("ADNANREF sad :saossep"). Caracteres não horizontais
+   são descartados quando a maioria da página é horizontal.
+2. **Página escaneada com carimbo como único texto nativo**: o parser via 200 caracteres
+   de texto e não chamava o OCR, então o corpo do contrato nunca era indexado (um dos 20
+   contratos, 10 de 11 páginas). Em página dominada por imagem (>= 50% da área) com
+   menos texto horizontal que o mínimo, o carimbo é descartado e a página vai para OCR.
+3. **Camada de texto duplicada** (texto nativo com um segundo texto por cima, com outra
+   fonte e posição ~0,5 pt diferente): sai como "ccoolleettaa". Duplicatas são removidas
+   quando somam 30% ou mais dos caracteres da página; abaixo disso, letras repetidas de
+   verdade ("ss", "rr") poderiam ser confundidas com duplicatas. A comparação usa grade
+   (custo linear); `dedupe_chars` do pdfplumber custava ~0,2 s por página.
+
+Limitações conhecidas: palavras coladas quando o PDF tem espaçamento mínimo entre elas
+("MileTrezentoseOitenta" em um dos contratos) e tabelas de uma coluna que viram chunks só
+com o cabeçalho.
