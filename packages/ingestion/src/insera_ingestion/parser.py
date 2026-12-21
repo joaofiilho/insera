@@ -25,7 +25,7 @@ from insera_ingestion.ocr import OcrEngine
 
 log = logging.getLogger(__name__)
 
-PARSER_VERSION = "pdfplumber-1"
+PARSER_VERSION = "pdfplumber-2"
 
 
 class PdfParser(Protocol):
@@ -96,6 +96,7 @@ class PlumberPdfParser:
         return document
 
     def _parse_page(self, page: Any, number: int) -> ParsedPage:
+        page = _clean_page(page, self.min_chars)
         tables: list[Table] = []
         text_area = page
         for found in page.find_tables():
@@ -123,6 +124,88 @@ class PlumberPdfParser:
                 )
             )
         return ParsedPage(number=number, lines=lines, tables=tables)
+
+
+def _duplicate_chars(
+    chars: Sequence[dict[str, Any]], *, same_style: bool, tolerance: float = 1.0
+) -> set[int]:
+    """Ids dos caracteres repetidos: mesma letra na mesma posição de outro já visto.
+
+    ``same_style`` exige também a mesma fonte e o mesmo tamanho (glifo empilhado);
+    sem isso, pega a cópia de outra camada de texto. Usa uma grade para manter o
+    custo linear: ``dedupe_chars`` do pdfplumber leva ~0,2 s por página de contrato.
+    """
+    cell = 2 * tolerance
+    grid: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    duplicates: set[int] = set()
+    for char in chars:
+        text = char["text"]
+        if not text.strip():
+            continue
+        style = (char.get("fontname"), round(float(char.get("size", 0)), 1)) if same_style else ()
+        gx, gy = int(char["x0"] // cell), int(char["top"] // cell)
+        found = any(
+            abs(other["x0"] - char["x0"]) <= tolerance
+            and abs(other["top"] - char["top"]) <= tolerance
+            for dx in (-1, 0, 1)
+            for dy in (-1, 0, 1)
+            for other in grid.get((text, style, gx + dx, gy + dy), ())
+        )
+        if found:
+            duplicates.add(id(char))
+        else:
+            grid.setdefault((text, style, gx, gy), []).append(char)
+    return duplicates
+
+
+def _image_coverage(page: Any) -> float:
+    area = float(page.width) * float(page.height)
+    if not area:
+        return 0.0
+    covered = 0.0
+    for image in page.images:
+        width = min(image["x1"], page.width) - max(image["x0"], 0)
+        height = min(image["bottom"], page.height) - max(image["top"], 0)
+        if width > 0 and height > 0:
+            covered += width * height
+    return covered / area
+
+
+def _clean_page(page: Any, min_chars: int) -> Any:
+    """Remove ruído de geração do PDF antes de extrair texto.
+
+    - Glifos empilhados (negrito falso): cada glifo é desenhado duas vezes na
+      mesma posição e o texto sai como "ccoolleettaa".
+    - Camada de texto duplicada: PDFs com uma segunda camada (por exemplo um OCR
+      sobreposto) repetem o texto com fonte, tamanho e posição ligeiramente
+      diferentes. Só é removida quando a duplicata é uma fração grande da página
+      (30% ou mais); abaixo disso, letras repetidas de verdade ("ss", "rr")
+      poderiam ser confundidas com duplicatas.
+    - Carimbos laterais girados (assinatura digital, número de folha) saem como
+      linhas invertidas misturadas ao corpo. São descartados quando a maioria
+      dos caracteres da página é horizontal. Em uma página que é praticamente só
+      imagem, o carimbo é o único texto nativo: descartá-lo deixa a página sem
+      texto, e o fluxo normal a envia para OCR. Uma página inteira girada, sem
+      imagem de fundo, mantém o texto.
+    """
+    chars = page.chars
+    drop = _duplicate_chars(chars, same_style=True)
+    layered = _duplicate_chars(chars, same_style=False, tolerance=1.5)
+    if chars and len(layered) >= 0.3 * len(chars):
+        drop = layered
+    kept = [c for c in chars if c["text"].strip() and id(c) not in drop]
+    upright = sum(1 for c in kept if c.get("upright", True))
+    rotated = len(kept) - upright
+    scan_with_stamp = upright < min_chars and _image_coverage(page) >= 0.5
+    drop_rotated = bool(rotated) and (upright >= rotated or scan_with_stamp)
+    if not drop and not drop_rotated:
+        return page
+    return page.filter(
+        lambda o: (
+            o.get("object_type") != "char"
+            or (id(o) not in drop and (not drop_rotated or o.get("upright", True)))
+        )
+    )
 
 
 def _ocr_page(ocr: OcrEngine, path: Path, index: int) -> ParsedPage:
