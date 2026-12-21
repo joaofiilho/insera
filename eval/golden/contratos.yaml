@@ -1,0 +1,496 @@
+# Golden set do MVP: 30 perguntas sobre o acervo piloto (PNCP). Ver README.md.
+# status: rascunho ate a revisao de Felix.
+versao: 1
+status: rascunho
+
+documentos:
+  al-diario:
+    arquivo: "pncp_AL_M_12207551000100_2024_15_5e1dcd417d6b.pdf"
+    sha256: 5e1dcd417d6b888d01f040d31ffbbb5af921569209424b1169c0b64c0bb6cc82
+    descricao: "Diário Oficial dos Municípios de AL com extratos de vários contratos (Lagoa da Canoa, Marechal Deodoro)"
+  am-fmt:
+    arquivo: "pncp_AM_E_04534053000143_2024_12_9d24069e41bb.pdf"
+    sha256: 9d24069e41bb61938f7ae1c7883fd2a474844d6e370d1d5eb796e8bac2218e5f
+    descricao: "Projeto básico de reforma na Fundação de Medicina Tropical (Manaus)"
+  ba-lixo:
+    arquivo: "pncp_BA_M_11144137000136_2024_2_78eb9206b4c1.pdf"
+    sha256: 78eb9206b4c133f0445164429864359f1cb69f4e34e4fcdafa38480ec4f72ddc
+    descricao: "Contrato 412/2024 de coleta de lixo hospitalar, Mata de São João"
+  df-stm:
+    arquivo: "pncp_DF_F_00497560000101_2024_488_d2eba7f95bd5.pdf"
+    sha256: d2eba7f95bd51ee75af4e7c19e9247fb0b89dba4b52ebb931ffc0a156eed1efd
+    descricao: "Ata de registro de preços 18/2024 de toner, Superior Tribunal Militar"
+  go-piranhas:
+    arquivo: "pncp_GO_M_02441185000103_2024_17_31ca83ed65c2.pdf"
+    sha256: 31ca83ed65c2f99d6a19334494eae377e382065fd70819e01bcf40e3bb4007e1
+    descricao: "Contrato 091/2024 de equipamentos odontológicos, Piranhas"
+  go-mineiros:
+    arquivo: "pncp_GO_M_11924138000101_2024_356_cf185ce952d7.pdf"
+    sha256: cf185ce952d79d968cd38e0b332a31888a10f068eef0a48b509a939301514e31
+    descricao: "Nota de empenho de luvas, Mineiros"
+  mg-jf:
+    arquivo: "pncp_MG_E_18715615000160_2023_171_6cd5ce1b521e.pdf"
+    sha256: 6cd5ce1b521e2ffa8dc2cde0aa90454ba4ac010f5f199755dbd488183290f6ce
+    descricao: "Contrato de vale-transporte, Juiz de Fora"
+  mg-bernardes:
+    arquivo: "pncp_MG_E_18715615000160_2023_172_59a83afe06b7.pdf"
+    sha256: 59a83afe06b76700ce227b5576a78d29c3493e4e06a52cce6673be9a793ae553
+    descricao: "Contrato 64/2023 de desfibrilador, Presidente Bernardes"
+  mg-cemig:
+    arquivo: "pncp_MG_F_16888315000157_2024_336_aa866b4546f2.pdf"
+    sha256: aa866b4546f272a95e5daa823da828c2f187312dd4a3e7f57dd29feb12be14e9
+    descricao: "Contratos de energia CEMIG x UFVJM (compra de energia e uso do sistema)"
+  mg-ibertioga:
+    arquivo: "pncp_MG_M_18094839000100_2024_43_ef0595d44bea.pdf"
+    sha256: ef0595d44bea6d4699613b1d1ad4b2d30847ec29e5e763d8127fb24f04d25556
+    descricao: "Contrato 091/2024 de oficina mecânica, Ibertioga"
+  ms-rio-brilhante:
+    arquivo: "pncp_MS_M_03681582000107_2025_64_b99ad6a5f12a.pdf"
+    sha256: b99ad6a5f12ab42022977bbc2aad5a9723fb4554d875297c2ebb694ec4aabdd2
+    descricao: "Contrato 067/2025 de gêneros da agricultura familiar, Rio Brilhante"
+  pe-abreu-lima:
+    arquivo: "pncp_PE_M_08637373000180_2024_201_44cf7ff473c1.pdf"
+    sha256: 44cf7ff473c1ee78e4517b8e52bc471767d6bf6961b69329f3e9fe83cb22d8a0
+    descricao: "Processo de dispensa 150/2024 (laudo ambiental), Abreu e Lima"
+  pr-maringa:
+    arquivo: "pncp_PR_E_79151312000156_2024_64_9a4af8d079db.pdf"
+    sha256: 9a4af8d079dba27630a2dd47e345e303f91fe56b4a7a047ab629cb3fa722d133
+    descricao: "Contrato 028/2024 de obra no Hospital Universitário de Maringá"
+  rj-marinha:
+    arquivo: "pncp_RJ_F_00394502000144_2023_7926_c86d675e55be.pdf"
+    sha256: c86d675e55be4bc50289bcc9711c98b2a163f7a08b1c5ad90e635dbb6ab238b2
+    descricao: "Nota de empenho de óleo e graxa, Marinha"
+  rj-inpi:
+    arquivo: "pncp_RJ_F_42521088000137_2024_26_06d148137a9a.pdf"
+    sha256: 06d148137a9af68f1b931e5966e4e7051090aa9b1b812904b2f234249a87dd3b
+    descricao: "Contrato 025/2024 de licenças VMware, INPI"
+  rn-jucurutu:
+    arquivo: "pncp_RN_M_08095283000104_2024_168_183482bc8eb4.pdf"
+    sha256: 183482bc8eb4e435bed4e09a4daf022d7739616c056bf9c55811a05a9aed9035
+    descricao: "Termo aditivo 001/2025 de estradas vicinais, Jucurutu"
+  rr-mprr:
+    arquivo: "pncp_RR_E_84012012000126_2023_87_7cff3fc9fc23.pdf"
+    sha256: 7cff3fc9fc23f08ecf1e6ae520aff6b298923c26a2d3db9662223f0f5aee2612
+    descricao: "Nota de empenho de dedetização, MP de Roraima"
+  rs-toyota:
+    arquivo: "pncp_RS_E_28610005000155_2024_28_0fa98da0b499.pdf"
+    sha256: 0fa98da0b49983d70d4b275febcc97af452f9818c6a8f75313eb3c9d3164e974
+    descricao: "Contrato 077/CBMRS/2024 de camionetes, bombeiros do RS"
+  sc-cisnordeste:
+    arquivo: "pncp_SC_N_03222337000131_2025_66_a12368f70d41.pdf"
+    sha256: a12368f70d41dfad457d4e9e289472d70f574732bb6c2b3b897261e026732afa
+    descricao: "Autorização de fornecimento 331254/2025 de monitores, CISNORDESTE"
+  sp-cremesp:
+    arquivo: "pncp_SP_F_63106843000197_2024_69_766798fde03c.pdf"
+    sha256: 766798fde03c05f5fbd6c00f8b33de7dcf8d9c0586c829f1b5fc0a7fff319ac7
+    descricao: "Nota de empenho de carro abastecedor, CREMESP"
+
+perguntas:
+  - id: Q01
+    tipo: valor
+    pergunta: "Qual é o valor total do contrato da Prefeitura Municipal de Ibertioga com a Oficina Santa Inez Ltda?"
+    sem_resposta: false
+    resposta_esperada: "R$ 113.468,49."
+    fatos: [["113.468,49"]]
+    fontes:
+      - documento: mg-ibertioga
+        pagina: 3
+        clausula: "Cláusula 5.1"
+        trecho: "valor total da contratação será de R$ 113.468,49"
+    validar: null
+  - id: Q02
+    tipo: valor
+    pergunta: "Qual é o valor unitário pago pelo INPI por licença da suíte VMware vSphere Foundation no Contrato nº 025/2024?"
+    sem_resposta: false
+    resposta_esperada: "R$ 2.440,38 por licença (416 licenças)."
+    fatos: [["2.440,38"]]
+    fontes:
+      - documento: rj-inpi
+        pagina: 1
+        clausula: "Item 1.2"
+        trecho: "2.440,38"
+    validar: null
+  - id: Q03
+    tipo: valor
+    pergunta: "Qual o valor total da Nota de Empenho nº 3196/2023 da Marinha em São Pedro da Aldeia para fluido hidráulico e graxa?"
+    sem_resposta: false
+    resposta_esperada: "R$ 3.375,63 (R$ 3.015,63 de fluido hidráulico e R$ 360,00 de graxa)."
+    fatos: [["3.375,63"]]
+    fontes:
+      - documento: rj-marinha
+        pagina: 1
+        clausula: "Nota de empenho"
+        trecho: "3.375,63"
+    validar: null
+  - id: Q04
+    tipo: valor
+    pergunta: "Quanto custou a aquisição das 2 camionetes 4x4 a diesel com snorkel no Contrato nº 077/CBMRS/2024?"
+    sem_resposta: false
+    resposta_esperada: "R$ 510.000,00 no total (R$ 255.000,00 por unidade)."
+    fatos: [["510.000"]]
+    fontes:
+      - documento: rs-toyota
+        pagina: 1
+        clausula: "Cláusula 2.1"
+        trecho: "preço total do fornecimento contratado é de R$ 510.000,00"
+    validar: null
+  - id: Q05
+    tipo: valor
+    pergunta: "Qual é o valor da Autorização de Fornecimento nº 331254/2025 do CINCATARINA / CISNORDESTE para monitores LG/24BL550J?"
+    sem_resposta: false
+    resposta_esperada: "R$ 3.420,00 (5 monitores a R$ 684,00)."
+    fatos: [["3.420"]]
+    fontes:
+      - documento: sc-cisnordeste
+        pagina: 2
+        clausula: "Relação de itens"
+        trecho: "3.420,00"
+    validar: null
+  - id: Q06
+    tipo: prazo_vigencia
+    pergunta: "Qual é o prazo de vigência original do Contrato nº 028/2024-HUM da UEM / Hospital Universitário Regional de Maringá?"
+    sem_resposta: false
+    resposta_esperada: "A vigência começa na assinatura e termina 180 dias após o fim do prazo de execução, que é de 210 dias a partir da Ordem de Serviço."
+    fatos: [["180"], ["210"]]
+    fontes:
+      - documento: pr-maringa
+        pagina: 3
+        clausula: "Cláusula 5.1"
+        trecho: "prazo de execução do contrato é de 210"
+    validar: null
+  - id: Q07
+    tipo: prazo_vigencia
+    pergunta: "De quantos meses é a prorrogação prevista no Termo Aditivo nº 001/2025 do Município de Jucurutu?"
+    sem_resposta: false
+    resposta_esperada: "8 meses (de 27/07/2025 a 26/03/2026)."
+    fatos: [["8 meses", "oito meses", "oito (08) meses", "08 meses"]]
+    fontes:
+      - documento: rn-jucurutu
+        pagina: 1
+        clausula: "Cláusula 1.1"
+        trecho: "por mais oito (08) meses"
+    validar: null
+  - id: Q08
+    tipo: prazo_vigencia
+    pergunta: "Qual o prazo de entrega ou execução estabelecido para a Nota de Empenho do Ministério Público de Roraima (dedetização e limpeza de caixas d'água)?"
+    sem_resposta: true
+    resposta_esperada: "A nota de empenho não estabelece prazo de entrega nem de execução."
+    fatos: []
+    fontes:
+      - documento: rr-mprr
+        pagina: 1
+        clausula: "Histórico"
+        trecho: "Dedetização com limpeza das caixas"
+    validar: "Você não marcou como recusa, mas a nota de empenho (conferida na imagem) não traz prazo nenhum."
+  - id: Q09
+    tipo: prazo_vigencia
+    pergunta: "Qual é a data de início e término da vigência do Contrato nº 067/2025 do Fundo Municipal de Assistência Social de Rio Brilhante?"
+    sem_resposta: false
+    resposta_esperada: "São 12 meses contados da assinatura. As assinaturas digitais são de 29/05/2025, então a vigência vai até maio de 2026. O contrato não escreve a data de término."
+    fatos: [["29/05/2025", "29 de maio de 2025"], ["12", "maio de 2026", "05/2026"]]
+    fontes:
+      - documento: ms-rio-brilhante
+        pagina: 2
+        clausula: "Cláusula 2.1"
+        trecho: "contados da sua assinatura"
+      - documento: ms-rio-brilhante
+        pagina: 11
+        clausula: "Verificação das assinaturas"
+        trecho: "29/05/2025"
+    validar: "O término é calculado (assinatura + 12 meses), não está escrito."
+  - id: Q10
+    tipo: prazo_vigencia
+    pergunta: "Qual o prazo de garantia e suporte técnico exigido no contrato do INPI com a N. R. G. dos S. Tec?"
+    sem_resposta: true
+    resposta_esperada: "O contrato não fixa prazo de garantia nem de suporte; remete as condições ao Termo de Referência, que não está no acervo. A vigência é de 36 meses, o que não é o mesmo que prazo de garantia."
+    fatos: []
+    fontes:
+      - documento: rj-inpi
+        pagina: 1
+        clausula: "Cláusula 1.1"
+        trecho: "Serviço de Suporte Técnico e Garantia"
+      - documento: rj-inpi
+        pagina: 2
+        clausula: "Cláusula 2.1"
+        trecho: "vigência da contratação é de 36"
+    validar: "Você não marcou como recusa, mas o prazo não está no contrato. Responder '36 meses' seria inferência."
+  - id: Q11
+    tipo: partes
+    pergunta: "Qual o CNPJ e a razão social completa da contratada na Dispensa nº 150/2024 da Prefeitura de Abreu e Lima?"
+    sem_resposta: false
+    resposta_esperada: "Carolina A Dantas do Vale Ltda, CNPJ 42.949.060/0001-03."
+    fatos: [["Carolina A Dantas do Vale", "Carolina Alencar Dantas do Vale"], ["42.949.060/0001-03"]]
+    fontes:
+      - documento: pe-abreu-lima
+        pagina: 1
+        clausula: "Favorecido"
+        trecho: "CAROLINA A DANTAS DO VALE LTDA"
+    validar: null
+  - id: Q12
+    tipo: partes
+    pergunta: "Quem é a autoridade signatária pelo órgão contratante no Contrato nº 077/CBMRS/2024?"
+    sem_resposta: false
+    resposta_esperada: "O Coronel QOEM Eduardo Estevam Camargo Rodrigues, Comandante-Geral do CBMRS."
+    fatos: [["Eduardo Estevam Camargo Rodrigues"]]
+    fontes:
+      - documento: rs-toyota
+        pagina: 1
+        clausula: "Preâmbulo"
+        trecho: "EDUARDO ESTEVAM CAMARGO RODRIGUES"
+    validar: null
+  - id: Q13
+    tipo: partes
+    pergunta: "Qual órgão atua como unidade gestora ou interveniente na Autorização de Fornecimento nº 331254/2025?"
+    sem_resposta: false
+    resposta_esperada: "O CINCATARINA (Consórcio Interfederativo Santa Catarina), como órgão gerenciador; o CISNORDESTE é o órgão participante."
+    fatos: [["CINCATARINA"]]
+    fontes:
+      - documento: sc-cisnordeste
+        pagina: 1
+        clausula: "Licitação compartilhada"
+        trecho: "CONSÓRCIO INTERFEDERATIVO SANTA CATARINA - CINCATARINA"
+    validar: null
+  - id: Q14
+    tipo: partes
+    pergunta: "Quais são as partes envolvidas na prorrogação do Contrato nº 275/2025 de Jucurutu?"
+    sem_resposta: false
+    resposta_esperada: "O Município de Jucurutu/RN (contratante) e a empresa Josenise Moema Chaves dos Santos Ltda, CNPJ 36.170.873/0001-90 (contratada)."
+    fatos: [["Jucurutu"], ["Josenise Moema"]]
+    fontes:
+      - documento: rn-jucurutu
+        pagina: 1
+        clausula: "Preâmbulo"
+        trecho: "JOSENISE MOEMA CHAVES DOS SANTOS LTDA"
+    validar: null
+  - id: Q15
+    tipo: multa
+    pergunta: "Qual o percentual de multa moratória diária por atraso injustificado no Contrato nº 091/2024 de Ibertioga?"
+    sem_resposta: true
+    resposta_esperada: "O contrato não fixa percentual: remete infrações e sanções ao item 09 do edital de credenciamento, que não está no acervo."
+    fatos: []
+    fontes:
+      - documento: mg-ibertioga
+        pagina: 5
+        clausula: "Cláusula 12.1.1"
+        trecho: "do edital de credenciamento"
+    validar: "Você não marcou como recusa, mas o contrato remete as multas ao edital."
+  - id: Q16
+    tipo: multa
+    pergunta: "Existe previsão de multa compensatória por inexecução parcial no Contrato nº 028/2024-HUM da UEM?"
+    sem_resposta: false
+    resposta_esperada: "Sim: de 10% a 30% sobre o valor adjudicado, em caso de inexecução parcial que cause grave dano à Administração, aos serviços públicos ou ao interesse coletivo (item 18.14)."
+    fatos: [["10%", "10 %", "dez por cento"], ["30%", "30 %", "trinta por cento"]]
+    fontes:
+      - documento: pr-maringa
+        pagina: 23
+        clausula: "Item 18.14"
+        trecho: "Multa de 10% (dez por cento) até 30% (trinta por cento)"
+      - documento: pr-maringa
+        pagina: 24
+        clausula: "Item 18.14"
+        trecho: "inexecução parcial da obrigação assumida"
+    validar: null
+  - id: Q17
+    tipo: reajuste
+    pergunta: "Qual índice econômico foi definido para reajuste anual no Contrato nº 025/2024 do INPI?"
+    sem_resposta: false
+    resposta_esperada: "O ICTI (Índice de Custos de Tecnologia da Informação), do IPEA."
+    fatos: [["ICTI", "Custos de Tecnologia da Informação"]]
+    fontes:
+      - documento: rj-inpi
+        pagina: 2
+        clausula: "Cláusula 7.2"
+        trecho: "Custos de Tecnologia da Informação"
+    validar: null
+  - id: Q18
+    tipo: reajuste
+    pergunta: "Há cláusula de reequilíbrio econômico-financeiro ou revisão de preços no Contrato nº 067/2025 de Rio Brilhante?"
+    sem_resposta: false
+    resposta_esperada: "Sim. A contratante deve responder a pedido de repactuação ou de reequilíbrio econômico-financeiro em 30 dias (6.1, k). Há ainda reajuste pelo IPCA após 12 meses (5.1)."
+    fatos: [["reequilíbrio", "repactuação"]]
+    fontes:
+      - documento: ms-rio-brilhante
+        pagina: 4
+        clausula: "Cláusula 6.1, k"
+        trecho: "equilíbrio"
+      - documento: ms-rio-brilhante
+        pagina: 3
+        clausula: "Cláusula 5.1"
+        trecho: "poderá haver reajuste"
+    validar: null
+  - id: Q19
+    tipo: rescisao
+    pergunta: "Quais hipóteses de rescisão unilateral por interesse público constam no Contrato nº 077/CBMRS/2024?"
+    sem_resposta: false
+    resposta_esperada: "O contrato não lista hipóteses próprias: permite a extinção antecipada por interesse da Administração nas hipóteses do art. 137 da Lei 14.133/2021, com as consequências do art. 139, por decisão motivada e com contraditório e ampla defesa (13.1; ver também 12.3.5)."
+    fatos: [["137"]]
+    fontes:
+      - documento: rs-toyota
+        pagina: 5
+        clausula: "Cláusula 13.1"
+        trecho: "extinto antecipadamente por interesse da Administração nas hipóteses do art. 137"
+    validar: null
+  - id: Q20
+    tipo: rescisao
+    pergunta: "O contrato de adequação de estradas vicinais de Jucurutu prevê retenção de pagamento em caso de rescisão litigiosa?"
+    sem_resposta: true
+    resposta_esperada: "Não há como saber pelo acervo: ele só tem o termo aditivo, que não trata de retenção. O contrato original não foi incluído."
+    fatos: []
+    fontes:
+      - documento: rn-jucurutu
+        pagina: 2
+        clausula: "Cláusula 6.1"
+        trecho: "demais cláusulas e condições do contrato originário"
+    validar: "Você não marcou como recusa, mas o contrato original não está no acervo."
+  - id: Q21
+    tipo: comparacao
+    pergunta: "Entre o contrato da UEM (R$ 798.895,44) e o do INPI (R$ 1.015.198,08), qual representa maior impacto financeiro e qual a diferença absoluta?"
+    sem_resposta: false
+    resposta_esperada: "O do INPI é maior, com diferença de R$ 216.302,64."
+    fatos: [["INPI"], ["216.302,64"]]
+    fontes:
+      - documento: pr-maringa
+        pagina: 3
+        clausula: "Cláusula 4.1"
+        trecho: "798.895,44"
+      - documento: rj-inpi
+        pagina: 2
+        clausula: "Cláusula 5.1"
+        trecho: "1.015.198,08"
+    validar: null
+  - id: Q22
+    tipo: comparacao
+    pergunta: "Comparando os contratos de TI/equipamentos (INPI e CINCATARINA), qual apresenta maior custo unitário por item?"
+    sem_resposta: false
+    resposta_esperada: "O do INPI: R$ 2.440,38 por licença, contra R$ 684,00 por monitor."
+    fatos: [["INPI"], ["2.440,38"], ["684"]]
+    fontes:
+      - documento: rj-inpi
+        pagina: 1
+        clausula: "Item 1.2"
+        trecho: "2.440,38"
+      - documento: sc-cisnordeste
+        pagina: 2
+        clausula: "Relação de itens"
+        trecho: "684,00"
+    validar: null
+  - id: Q23
+    tipo: comparacao
+    pergunta: "Como se comparam os regimes de contratação (inexigibilidade/credenciamento, dispensa, concorrência e pregão eletrônico) entre os documentos analisados?"
+    sem_resposta: false
+    resposta_esperada: "Inexigibilidade: Juiz de Fora (vale-transporte), CEMIG e Ibertioga (com credenciamento). Dispensa: Rio Brilhante (com chamada pública), Abreu e Lima, CREMESP e extratos de Lagoa da Canoa. Concorrência: Maringá e Jucurutu. Pregão eletrônico: Mata de São João, STM, Piranhas, Presidente Bernardes, Marinha, INPI, MP de Roraima, bombeiros do RS e a reforma de Manaus (previsto no projeto básico)."
+    fatos: [["inexigibilidade"], ["dispensa"], ["concorrência"], ["pregão"]]
+    fontes:
+      - documento: mg-ibertioga
+        pagina: 1
+        clausula: "Cabeçalho"
+        trecho: "INEXIGIBILIDADE"
+      - documento: ms-rio-brilhante
+        pagina: 1
+        clausula: "III"
+        trecho: "Dispensa de Licitação"
+      - documento: pr-maringa
+        pagina: 1
+        clausula: "Cabeçalho"
+        trecho: "CONCORRÊNCIA"
+      - documento: am-fmt
+        pagina: 24
+        clausula: "Item 8.1"
+        trecho: "PREGÃO"
+    validar: "Pergunta ampla: a correção automática só confere as quatro modalidades. Mineiros e CISNORDESTE ficaram fora da lista (modalidade não identificada ou compra compartilhada)."
+  - id: Q24
+    tipo: comparacao
+    pergunta: "Qual contrato possui maior proporção de despesas correntes frente a despesas de capital entre CBMRS, UEM e Abreu e Lima?"
+    sem_resposta: false
+    resposta_esperada: "O de Abreu e Lima: é todo despesa corrente (elemento 3.3.90.39). CBMRS (4.4.90.52) e UEM (4.4.90.51) são despesas de capital."
+    fatos: [["Abreu e Lima"]]
+    fontes:
+      - documento: rs-toyota
+        pagina: 1
+        clausula: "Cláusula 3.1"
+        trecho: "4.4.90.52"
+      - documento: pr-maringa
+        pagina: 10
+        clausula: "Cláusula 10.1"
+        trecho: "44905101"
+      - documento: pe-abreu-lima
+        pagina: 4
+        clausula: "Documento de formalização"
+        trecho: "3.3.90.39"
+    validar: null
+  - id: Q25
+    tipo: comparacao
+    pergunta: "Entre os instrumentos de compras municipais (Ibertioga, Rio Brilhante, Abreu e Lima e Jucurutu), qual exige maior detalhamento documental prévio (cotações, certidões, pareceres)?"
+    sem_resposta: false
+    resposta_esperada: "O de Abreu e Lima: o processo reúne documento de formalização de demanda, cotações de 3 fornecedores, declaração orçamentária e certidões."
+    fatos: [["Abreu e Lima"]]
+    fontes:
+      - documento: pe-abreu-lima
+        pagina: 5
+        clausula: "Despacho"
+        trecho: "cotações de preços"
+      - documento: ms-rio-brilhante
+        pagina: 3
+        clausula: "Cláusula 4.2"
+        trecho: "certidões negativas"
+    validar: "Julgamento: o acervo de Abreu e Lima é o processo inteiro, o dos outros é só o instrumento."
+  - id: Q26
+    tipo: valor
+    pergunta: "Qual é o percentual de desconto obtido sobre a tabela FIPE na aquisição das camionetes da Toyota pelo CBMRS?"
+    sem_resposta: true
+    resposta_esperada: "Não há referência à tabela FIPE nem a desconto sobre ela."
+    fatos: []
+    fontes:
+      - documento: rs-toyota
+        pagina: 1
+        clausula: "Cláusula 2.1"
+        trecho: "preço total do fornecimento"
+    validar: null
+  - id: Q27
+    tipo: partes
+    pergunta: "Qual foi o nome do fiscal técnico designado por portaria para acompanhar a execução do Termo Aditivo nº 001/2025 de Jucurutu?"
+    sem_resposta: true
+    resposta_esperada: "O aditivo não designa fiscal técnico."
+    fatos: []
+    fontes:
+      - documento: rn-jucurutu
+        pagina: 1
+        clausula: "Termo aditivo"
+        trecho: "PRIMEIRO TERMO ADITIVO"
+    validar: null
+  - id: Q28
+    tipo: valor
+    pergunta: "Qual o valor exato da caução bancária depositada pela Construtora Planespaço EPP no Contrato nº 028/2024-HUM?"
+    sem_resposta: true
+    resposta_esperada: "O contrato não informa valor depositado. Ele exige garantia de 5% do valor do contrato, à escolha da contratada entre caução, fiança ou seguro."
+    fatos: []
+    fontes:
+      - documento: pr-maringa
+        pagina: 12
+        clausula: "Item 12.1.1"
+        trecho: "garantias serão equivalentes a 5%"
+    validar: null
+  - id: Q29
+    tipo: outro
+    pergunta: "Qual foi o número da nota fiscal eletrônica emitida pela Fagundez Distribuição Ltda para quitação da AF nº 331254/2025?"
+    sem_resposta: true
+    resposta_esperada: "O acervo não traz nota fiscal dessa autorização de fornecimento."
+    fatos: []
+    fontes:
+      - documento: sc-cisnordeste
+        pagina: 1
+        clausula: "Dados do fornecedor"
+        trecho: "FAGUNDEZ DISTRIBUICAO LTDA"
+    validar: null
+  - id: Q30
+    tipo: outro
+    pergunta: "Qual cláusula define a obrigação de subcontratação mínima de 20% para microempresas locais na Nota de Empenho do Ministério Público de Roraima?"
+    sem_resposta: true
+    resposta_esperada: "Não existe essa cláusula: a nota de empenho não trata de subcontratação."
+    fatos: []
+    fontes:
+      - documento: rr-mprr
+        pagina: 1
+        clausula: "Nota de empenho"
+        trecho: "NOTA DE EMPENHO"
+    validar: null
