@@ -11,6 +11,7 @@ em português) e respostas com citação de página.
 apps/        api (FastAPI), worker (ingestão), web (Next.js)
 packages/    core (domínio), db (sessões com tenant, fila, migrações),
              storage (R2/S3 com escopo de tenant), ingestion (parser e chunker),
+             embeddings (adaptador Voyage), retrieval (busca híbrida),
              testing (fixtures de teste, só desenvolvimento)
 eval/        golden set e harness de avaliação
 infra/       compose local, Postgres, deploy
@@ -55,6 +56,19 @@ extrai texto e tabelas (OCR só em páginas sem texto), divide por cláusula e
 grava os chunks com página de origem. Falha transitória: até 3 tentativas com
 backoff exponencial (30 s, 60 s). Decisões em
 [ADR 0002](docs/adr/0002-fila-postgres.md) e [ADR 0003](docs/adr/0003-parser-pdf.md).
+
+## Busca híbrida
+
+O worker gera um embedding por chunk (Voyage, `INSERA_VOYAGE_API_KEY`) e a busca
+funde vetorial (HNSW) e lexical (BM25) por RRF, sob o mesmo RLS. Para indexar sem
+chave, `INSERA_EMBEDDINGS_ENABLED=false`; depois, para preencher o que falta:
+
+```bash
+uv run insera-admin backfill-embeddings   # enfileira; o worker processa
+```
+
+Decisões em [ADR 0004](docs/adr/0004-retrieval-hibrido.md); medição em
+[eval/README.md](eval/README.md). Requer pgvector ≥ 0.8.
 
 ## Isolamento entre tenants
 

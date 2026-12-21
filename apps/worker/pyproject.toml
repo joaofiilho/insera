@@ -8,6 +8,7 @@ dependencies = [
     "insera-db",
     "insera-storage",
     "insera-ingestion",
+    "insera-embeddings",
     "pydantic-settings>=2.16.4",
 ]
 

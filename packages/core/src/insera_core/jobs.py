@@ -12,6 +12,8 @@ from uuid import UUID
 class JobKind(StrEnum):
     INGEST_DOCUMENT = "ingest_document"
     DELETE_DOCUMENT = "delete_document"
+    EMBED_DOCUMENT = "embed_document"
+    """Preenche ou troca embeddings de um documento já indexado."""
 
 
 @dataclass(frozen=True, slots=True)

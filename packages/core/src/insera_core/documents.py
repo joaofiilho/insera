@@ -53,6 +53,9 @@ class Chunk:
     chunk_type: ChunkType
     token_count: int
     content_hash: str = field(default="")
+    context: str = ""
+    """Identificação do documento (título, partes, número), repetida em todos os
+    chunks para busca: a cláusula da multa não diz de que contrato é."""
 
     def __post_init__(self) -> None:
         if self.page_start < 1 or self.page_end < self.page_start:

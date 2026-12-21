@@ -14,7 +14,9 @@ members = [
     "insera-api",
     "insera-core",
     "insera-db",
+    "insera-embeddings",
     "insera-ingestion",
+    "insera-retrieval",
     "insera-storage",
     "insera-testing",
     "insera-worker",
@@ -800,7 +802,9 @@ dependencies = [
     { name = "insera-api" },
     { name = "insera-core" },
     { name = "insera-db" },
+    { name = "insera-embeddings" },
     { name = "insera-ingestion" },
+    { name = "insera-retrieval" },
     { name = "insera-storage" },
     { name = "insera-worker" },
 ]
@@ -826,7 +830,9 @@ requires-dist = [
     { name = "insera-api", editable = "apps/api" },
     { name = "insera-core", editable = "packages/core" },
     { name = "insera-db", editable = "packages/db" },
+    { name = "insera-embeddings", editable = "packages/embeddings" },
     { name = "insera-ingestion", editable = "packages/ingestion" },
+    { name = "insera-retrieval", editable = "packages/retrieval" },
     { name = "insera-storage", editable = "packages/storage" },
     { name = "insera-worker", editable = "apps/worker" },
 ]
@@ -899,6 +905,21 @@ requires-dist = [
 ]
 
 [[package]]
+name = "insera-embeddings"
+version = "0.1.0"
+source = { editable = "packages/embeddings" }
+dependencies = [
+    { name = "httpx" },
+    { name = "insera-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28" },
+    { name = "insera-core", editable = "packages/core" },
+]
+
+[[package]]
 name = "insera-ingestion"
 version = "0.1.0"
 source = { editable = "packages/ingestion" }
@@ -917,6 +938,21 @@ requires-dist = [
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pypdfium2", specifier = ">=5.15.2" },
     { name = "pytesseract", specifier = ">=0.3.13" },
+]
+
+[[package]]
+name = "insera-retrieval"
+version = "0.1.0"
+source = { editable = "packages/retrieval" }
+dependencies = [
+    { name = "insera-core" },
+    { name = "insera-db" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "insera-core", editable = "packages/core" },
+    { name = "insera-db", editable = "packages/db" },
 ]
 
 [[package]]
@@ -968,6 +1004,7 @@ source = { editable = "apps/worker" }
 dependencies = [
     { name = "insera-core" },
     { name = "insera-db" },
+    { name = "insera-embeddings" },
     { name = "insera-ingestion" },
     { name = "insera-storage" },
     { name = "pydantic-settings" },
@@ -977,6 +1014,7 @@ dependencies = [
 requires-dist = [
     { name = "insera-core", editable = "packages/core" },
     { name = "insera-db", editable = "packages/db" },
+    { name = "insera-embeddings", editable = "packages/embeddings" },
     { name = "insera-ingestion", editable = "packages/ingestion" },
     { name = "insera-storage", editable = "packages/storage" },
     { name = "pydantic-settings", specifier = ">=2.16.4" },
