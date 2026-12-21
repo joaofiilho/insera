@@ -23,5 +23,9 @@ Experimentos: `--modo lexical|vector`, `--max-tokens`, `--sem-cabecalho`,
 `--top-k`, `--candidatos`, `--peso-lexical`, `--rrf-k`. A saída do parser (OCR) e
 os vetores ficam em cache em `~/.cache/insera-eval`.
 
+Conta Voyage sem forma de pagamento: defina `INSERA_EMBEDDING_BATCH_TOKENS=8000`.
+A medição fica bem mais lenta e a latência impressa inclui a espera do rate
+limit, então não vale para a meta de p95.
+
 O CI testa o harness com dados sintéticos; a medição no acervo real é manual,
 porque os PDFs não são versionados.

@@ -171,6 +171,8 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
         voyage = VoyageEmbeddings(
             key,
             model=args.modelo,
+            # Sem forma de pagamento os limites por minuto são baixos: insiste mais.
+            max_attempts=15,
             max_batch_tokens=int(os.environ.get("INSERA_EMBEDDING_BATCH_TOKENS", "100000")),
         )
         embedder = CachedEmbeddings(voyage, args.cache / f"embeddings-{args.modelo}.json")
