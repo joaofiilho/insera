@@ -31,3 +31,14 @@ class EmbeddingProvider(Protocol):
     async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]: ...
 
     async def embed_query(self, text: str) -> list[float]: ...
+
+
+class Reranker(Protocol):
+    """Reordena trechos já recuperados olhando pergunta e trecho juntos."""
+
+    @property
+    def model(self) -> str: ...
+
+    async def rerank(self, query: str, documents: Sequence[str]) -> list[int]:
+        """Índices de ``documents``, do mais ao menos relevante."""
+        ...
