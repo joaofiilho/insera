@@ -48,3 +48,25 @@ para o repositório.
 
 `LLMProvider` com custo por chamada, validação de citações e o harness com juiz
 não dependem do domínio de contratos.
+
+## Medição de 2026-12-21 (30 perguntas)
+
+| | answer-v1 (`b07bac5`) | answer-v3 (`e3eb4a5`) |
+|---|---|---|
+| Acerto (meta >= 70%) | 27/30 | 27/30 |
+| Recusas corretas | 9/9 | 9/9 |
+| Marcadores válidos e afirmação citada (estrutural) | 30/30 | 30/30 |
+| Citação sustentada, segundo o juiz (meta 100%) | 27/30 | 28/30 |
+| Latência total p95 | 10,4 s | 13,7 s |
+| Custo (respostas + juiz) | US$ 1,85 | US$ 1,81 |
+
+Pelo critério fixado antes da medição, **o gate não passou**. As falhas de
+sustentação são detalhes a mais (cargo, nome vindo da pergunta, dedução) ou uma
+frase sem marcador, e mudam de pergunta entre rodadas. Os prompts v2 e v3 foram
+escritos depois de ver essas falhas: a segunda medição no mesmo conjunto tem
+viés otimista.
+
+Erros de acerto: uma comparação sobre o acervo inteiro (limite descrito acima) e
+duas recusas indevidas em que responder exigia uma inferência. A decomposição
+levou o contexto completo de 19 para 20 das 21. A p95 está acima da meta de 6 s
+da Fase 1; a geração responde pela maior parte do tempo.
