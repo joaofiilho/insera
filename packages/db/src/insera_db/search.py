@@ -30,6 +30,7 @@ class SearchHit:
     score: float
     vector_rank: int | None
     lexical_rank: int | None
+    context: str = ""
 
 
 # MATERIALIZED em todos os CTEs: logo após uma carga o planner ainda não tem
@@ -52,7 +53,8 @@ stats AS MATERIALIZED (
    WHERE tenant_id = insera_current_tenant() AND :lexical_candidates > 0
 ),
 matches AS MATERIALIZED (
-  SELECT c.id, c.document_id, length(c.tsv) AS dl, cardinality(t.positions) AS tf,
+  SELECT c.id, c.document_id, c.content_hash, length(c.tsv) AS dl,
+         cardinality(t.positions) AS tf,
          count(*) OVER (PARTITION BY t.lexeme) AS df
     FROM q
     JOIN chunks c ON c.tsv @@ q.tsq
@@ -62,9 +64,10 @@ matches AS MATERIALIZED (
      AND t.lexeme = ANY (q.lexemes)
 ),
 vec AS MATERIALIZED (
-  SELECT id, row_number() OVER (ORDER BY distance, id) AS rank
+  SELECT id, row_number() OVER (ORDER BY distance, content_hash, id) AS rank
     FROM (
-      SELECT c.id, c.embedding <=> CAST(:embedding AS halfvec(1024)) AS distance
+      SELECT c.id, c.content_hash,
+             c.embedding <=> CAST(:embedding AS halfvec(1024)) AS distance
         FROM chunks c
        WHERE CAST(:embedding AS halfvec(1024)) IS NOT NULL
          AND c.tenant_id = insera_current_tenant()
@@ -76,17 +79,17 @@ vec AS MATERIALIZED (
     ) v
 ),
 lex AS MATERIALIZED (
-  SELECT id, row_number() OVER (ORDER BY relevance DESC, id) AS rank
+  SELECT id, row_number() OVER (ORDER BY relevance DESC, content_hash, id) AS rank
     FROM (
-      SELECT m.id,
+      SELECT m.id, m.content_hash,
              sum(ln(1 + (s.n - m.df + 0.5) / (m.df + 0.5))
                  * m.tf * 2.2 / (m.tf + 1.2 * (0.25 + 0.75 * m.dl / s.avgdl))) AS relevance
         FROM matches m
        CROSS JOIN stats s
        WHERE CAST(:documents AS jsonb) IS NULL
           OR CAST(:documents AS jsonb) ? m.document_id::text
-       GROUP BY m.id
-       ORDER BY relevance DESC, m.id
+       GROUP BY m.id, m.content_hash
+       ORDER BY relevance DESC, m.content_hash, m.id
        LIMIT :lexical_candidates
     ) l
 ),
@@ -99,12 +102,12 @@ fused AS MATERIALIZED (
     FROM vec FULL OUTER JOIN lex USING (id)
 )
 SELECT c.id, c.document_id, d.filename, c.ordinal, c.content, c.page_start, c.page_end,
-       c.section_path, f.score, f.vector_rank, f.lexical_rank
+       c.section_path, c.context, f.score, f.vector_rank, f.lexical_rank
   FROM fused f
   JOIN chunks c ON c.tenant_id = insera_current_tenant() AND c.id = f.id
   JOIN documents d ON d.tenant_id = c.tenant_id AND d.id = c.document_id
  WHERE d.status = 'indexed'
- ORDER BY f.score DESC, c.id
+ ORDER BY f.score DESC, c.content_hash, c.id
  LIMIT :limit
 """
 
@@ -162,6 +165,7 @@ async def hybrid_search(
             score=float(r.score),
             vector_rank=r.vector_rank,
             lexical_rank=r.lexical_rank,
+            context=r.context,
         )
         for r in rows
     ]

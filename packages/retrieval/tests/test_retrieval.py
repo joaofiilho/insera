@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 import pytest
-from insera_core import Chunk, ChunkType, DocumentStatus, TenantContext
+from insera_core import Chunk, ChunkType, DocumentStatus, EmbeddingError, TenantContext
 from insera_db import register_upload, replace_chunks, set_status, tenant_transaction
 from insera_retrieval import HybridRetriever, RetrievalConfig
 from insera_testing import FakeEmbeddings
@@ -114,3 +114,41 @@ async def test_search_never_crosses_tenants(
     assert hits and {h.document_id for h in hits} == {theirs}
     # Pedir o documento de outro tenant pelo id não devolve nada.
     assert (await retriever.retrieve(b, "reajuste", document_ids=[mine])).hits == []
+
+
+class ReverseReranker:
+    model = "reverso"
+
+    def __init__(self, fail: bool = False) -> None:
+        self.fail = fail
+        self.seen: list[str] = []
+
+    async def rerank(self, query: str, documents: Sequence[str]) -> list[int]:
+        self.seen = list(documents)
+        if self.fail:
+            raise EmbeddingError("fora do ar", permanent=False)
+        return list(range(len(documents)))[::-1]
+
+
+async def test_reranker_sees_all_candidates_then_cuts_to_top_k(
+    app_engine: AsyncEngine, tenant: TenantContext
+) -> None:
+    await _index(app_engine, tenant, TEXTS)
+    config = RetrievalConfig(top_k=2)
+    plain = await HybridRetriever(app_engine, FakeEmbeddings()).retrieve(tenant, "reajuste")
+    reranker = ReverseReranker()
+    result = await HybridRetriever(app_engine, FakeEmbeddings(), config, reranker).retrieve(
+        tenant, "reajuste"
+    )
+    assert result.reranked and len(reranker.seen) == 4
+    assert [h.content for h in result.hits] == [h.content for h in plain.hits[::-1][:2]]
+
+
+async def test_reranker_failure_keeps_rrf_order(
+    app_engine: AsyncEngine, tenant: TenantContext
+) -> None:
+    await _index(app_engine, tenant, TEXTS)
+    retriever = HybridRetriever(app_engine, FakeEmbeddings(), reranker=ReverseReranker(fail=True))
+    result = await retriever.retrieve(tenant, "índice de reajuste")
+    assert not result.reranked
+    assert result.hits[0].content == TEXTS[0]

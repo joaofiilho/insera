@@ -39,7 +39,7 @@ from insera_db import (
     tenant_transaction,
     verify_app_role,
 )
-from insera_embeddings import VoyageEmbeddings
+from insera_embeddings import VoyageEmbeddings, VoyageReranker
 from insera_ingestion import (
     PARSER_VERSION,
     ChunkerConfig,
@@ -177,6 +177,13 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
         )
         embedder = CachedEmbeddings(voyage, args.cache / f"embeddings-{args.modelo}.json")
 
+    reranker = None
+    if args.rerank:
+        key = os.environ.get("INSERA_VOYAGE_API_KEY") or os.environ.get("VOYAGE_API_KEY")
+        if not key:
+            sys.exit("--rerank precisa de INSERA_VOYAGE_API_KEY")
+        reranker = VoyageReranker(key, model=args.rerank_modelo, max_attempts=15)
+
     engine = create_engine(os.environ["INSERA_DATABASE_URL"])
     await verify_app_role(engine)
     tenant = TenantContext(uuid.uuid4())
@@ -230,8 +237,9 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
             lexical_candidates=0 if args.modo == "vector" else args.candidatos,
             lexical_weight=args.peso_lexical,
             rrf_k=args.rrf_k,
+            rerank_candidates=args.rerank_candidatos,
         )
-        retriever = HybridRetriever(engine, embedder, config)
+        retriever = HybridRetriever(engine, embedder, config, reranker)
         perguntas: list[dict[str, Any]] = []
         latencias: list[float] = []
         for p in golden["perguntas"]:
@@ -239,7 +247,9 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
                 continue  # recusa é medida na geração (M3)
             fontes = [Fonte(f["documento"], f["pagina"], f["trecho"]) for f in p["fontes"]]
             r = await retriever.retrieve(tenant, p["pergunta"])
-            latencias.append(r.embed_ms + r.search_ms)
+            if reranker is not None and r.hits and not r.reranked:
+                sys.exit(f"{p['id']}: o reranker falhou; a medição não vale sem ele")
+            latencias.append(r.embed_ms + r.search_ms + r.rerank_ms)
             perguntas.append(
                 {
                     "id": p["id"],
@@ -254,6 +264,8 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
         await engine.dispose()
         if voyage is not None:
             await voyage.aclose()
+        if reranker is not None:
+            await reranker.aclose()
 
     ks = sorted({5, args.top_k, 20} if args.top_k >= 20 else {5, args.top_k})
     integras = [q for q in perguntas if not any(q["ingestao"])]
@@ -264,6 +276,7 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
             "max_tokens": args.max_tokens,
             "cabecalho": args.cabecalho,
             "parser": PARSER_VERSION,
+            "reranker": args.rerank_modelo if args.rerank else None,
             **asdict(config),
         },
         "chunks": sum(len(c) for c in indexado.values()),
@@ -311,6 +324,9 @@ def main() -> int:
     ap.add_argument("--candidatos", type=int, default=40)
     ap.add_argument("--peso-lexical", type=float, default=1.0)
     ap.add_argument("--rrf-k", type=int, default=60)
+    ap.add_argument("--rerank", action="store_true", help="reordena com o reranker da Voyage")
+    ap.add_argument("--rerank-modelo", default="rerank-3")
+    ap.add_argument("--rerank-candidatos", type=int, default=40)
     ap.add_argument("--cache", type=Path, default=Path.home() / ".cache" / "insera-eval")
     ap.add_argument("--out", type=Path, help="grava o relatório em JSON")
     ap.add_argument("--baseline", type=Path, help="relatório anterior para comparar")

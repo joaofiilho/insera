@@ -20,7 +20,8 @@ Antes de culpar a busca, o relatório confere se o trecho existe no índice: fal
 de ingestão aparecem como `INGESTÃO`. As 9 perguntas de recusa ficam para o M3.
 
 Experimentos: `--modo lexical|vector`, `--max-tokens`, `--sem-cabecalho`,
-`--top-k`, `--candidatos`, `--peso-lexical`, `--rrf-k`. A saída do parser (OCR) e
+`--top-k`, `--candidatos`, `--peso-lexical`, `--rrf-k`, `--rerank`,
+`--rerank-candidatos`. A saída do parser (OCR) e
 os vetores ficam em cache em `~/.cache/insera-eval`.
 
 Conta Voyage sem forma de pagamento: defina `INSERA_EMBEDDING_BATCH_TOKENS=8000`.

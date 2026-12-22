@@ -8,7 +8,7 @@ from typing import Any
 import httpx
 import pytest
 from insera_core import EMBEDDING_DIMENSIONS, EmbeddingError
-from insera_embeddings import VoyageEmbeddings
+from insera_embeddings import VoyageEmbeddings, VoyageReranker
 
 
 def _ok(request: httpx.Request) -> httpx.Response:
@@ -91,3 +91,25 @@ async def test_wrong_dimension_is_rejected() -> None:
     )
     with pytest.raises(EmbeddingError):
         await adapter.embed_query("a")
+
+
+def _reranker(handler: Any) -> VoyageReranker:
+    async def sleep(_: float) -> None:
+        return None
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    return VoyageReranker("test-key", client=client, sleep=sleep)
+
+
+async def test_rerank_orders_by_score() -> None:
+    data = [{"index": i, "relevance_score": s} for i, s in enumerate([0.1, 0.9, 0.5])]
+    reranker = _reranker(lambda r: httpx.Response(200, json={"data": data}))
+    assert await reranker.rerank("q", ["a", "b", "c"]) == [1, 2, 0]
+    assert await reranker.rerank("q", []) == []
+
+
+async def test_rerank_rejects_partial_answer() -> None:
+    data = [{"index": 0, "relevance_score": 1.0}]
+    reranker = _reranker(lambda r: httpx.Response(200, json={"data": data}))
+    with pytest.raises(EmbeddingError):
+        await reranker.rerank("q", ["a", "b"])
