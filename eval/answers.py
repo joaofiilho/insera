@@ -308,7 +308,7 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
                 gasto += item["custo_usd"] + item["custo_juiz_usd"]
                 itens.append(item)
                 print(
-                    f"{item['id']}: acerto={item['acerto']} citação={item['citacao_valida']}"
+                    f"{item['id']}: acerto={item['acerto']} sustentada={item['citacao_sustentada']}"
                     f" contexto={item['contexto_completo']} US$ {gasto:.3f}",
                     flush=True,
                 )

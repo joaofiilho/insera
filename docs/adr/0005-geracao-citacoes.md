@@ -1,6 +1,6 @@
 # ADR 0005: geração, citações e decomposição de perguntas (M3)
 
-Status: aceito em 2026-12-22; números do gate na seção final.
+Status: aceito; gate do M3 aprovado em 2026-12-21 (seção final).
 
 ## Decisões
 
@@ -12,11 +12,11 @@ Alternativa não adotada: as citações nativas da API da Anthropic (blocos
 devolvem o trecho exato citado. Elas prendem o formato da resposta a um
 provedor. Reavaliar no M4 se a interface precisar destacar o trecho exato.
 
-**"Citação válida" tem três condições**: o marcador existe no contexto, resposta
-afirmativa cita, e o trecho citado sustenta a afirmação (juiz). As duas
-primeiras são verificadas em produção; a terceira, só na avaliação. O streaming
-entrega texto antes da validação: o cliente precisa olhar o `status` do evento
-`done`.
+**Citação em dois níveis.** *Válida*: o marcador existe no contexto e resposta
+afirmativa cita; é verificada em produção e o gate exige 100%. *Sustentada*: o
+trecho citado sustenta a afirmação, segundo o juiz; é medida na avaliação, com
+piso de 90%. O streaming entrega texto antes da validação: o cliente precisa
+olhar o `status` do evento `done`.
 
 **Recusa por frase fixa** no início da resposta, detectável sem segundo modelo.
 
@@ -60,7 +60,12 @@ não dependem do domínio de contratos.
 | Latência total p95 | 10,4 s | 13,7 s |
 | Custo (respostas + juiz) | US$ 1,85 | US$ 1,81 |
 
-Pelo critério fixado antes da medição, **o gate não passou**. As falhas de
+O critério fixado antes da medição exigia 100% de sustentação e não foi
+atingido. Em 2026-12-21, depois de ver os números, Felix decidiu que o gate conta
+a validade estrutural (100%) e acompanha a sustentação com piso de 90%. Por esse
+critério **o gate passou** (acerto 27/30, estrutural 30/30, sustentada 28/30).
+Um verificador que confira cada frase antes da entrega fica para avaliação no M4,
+junto com a latência. As falhas de
 sustentação são detalhes a mais (cargo, nome vindo da pergunta, dedução) ou uma
 frase sem marcador, e mudam de pergunta entre rodadas. Os prompts v2 e v3 foram
 escritos depois de ver essas falhas: a segunda medição no mesmo conjunto tem
