@@ -4,3 +4,4 @@
 --perguntas Q01,Q15,Q21
 completa
 --perguntas Q25,Q26,Q27
+completa

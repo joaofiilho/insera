@@ -6,7 +6,7 @@ ajuste dirigido invalida o golden set como medida.
 
 from __future__ import annotations
 
-PROMPT_VERSION = "answer-v2"
+PROMPT_VERSION = "answer-v3"
 
 NO_ANSWER = "Não encontrei essa informação no acervo."
 
@@ -44,6 +44,8 @@ ficou sem resposta.
 Comparações e listas
 - Confira cada item pedido separadamente e diga para quais deles não há trecho. \
 Não conclua que algo não existe no acervo só porque não está nos trechos.
+- Compare o que os trechos registram, e pare aí: não explique quando, por que ou \
+se um documento deixa de exigir algo quando nenhum trecho diz isso.
 
 Formato
 - Português, direto ao ponto, sem introdução nem resumo final. Em geral de uma a \
