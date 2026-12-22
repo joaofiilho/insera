@@ -1,0 +1,186 @@
+{
+ "config": {
+  "commit": "5b77e8d",
+  "prompt": "answer-v2",
+  "modelo": "claude-opus-5-5",
+  "effort": "medium",
+  "planejador": "claude-haiku-5-5",
+  "juiz": "claude-sonnet-5-6"
+ },
+ "gate": null,
+ "resumo": {
+  "acerto": {
+   "ok": 3,
+   "de": 3,
+   "taxa": 1.0
+  },
+  "acerto_respondiveis": {
+   "ok": 1,
+   "de": 1,
+   "taxa": 1.0
+  },
+  "acerto_recusas": {
+   "ok": 2,
+   "de": 2,
+   "taxa": 1.0
+  },
+  "citacoes_validas": {
+   "ok": 2,
+   "de": 3,
+   "taxa": 0.667
+  },
+  "contexto_completo": {
+   "ok": 1,
+   "de": 1,
+   "taxa": 1.0
+  },
+  "contexto_completo_sem_planejador": {
+   "ok": 0,
+   "de": 1,
+   "taxa": 0.0
+  },
+  "acerto_com_contexto_completo": {
+   "ok": 1,
+   "de": 1,
+   "taxa": 1.0
+  },
+  "acerto_sem_contexto_completo": {
+   "ok": 0,
+   "de": 0,
+   "taxa": null
+  },
+  "citou_pagina_esperada": {
+   "ok": 1,
+   "de": 1,
+   "taxa": 1.0
+  },
+  "latencia_ms": {
+   "p50": 3665.6,
+   "p95": 9802.7
+  },
+  "custo_respostas_usd": 0.169,
+  "custo_juiz_usd": 0.0417
+ },
+ "perguntas": [
+  {
+   "id": "Q25",
+   "tipo": "comparacao",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": false,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": false,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta identifica Abreu e Lima, como a referência, e aponta as cotações com 3 fornecedores e as certidões. A omissão da formalização de demanda e da declaração orçamentária não muda a resposta à pergunta, que é qual instrumento exige mais. Quase todas as afirmações têm apoio nos trechos citados. A exceção é a de Rio Brilhante, de que as certidões aparecem como condição de pagamento e \"não como exigência prévia à contratação\". O trecho [c:15] fala em manter as \"condições de habilitação exigidas na licitação\", com certidões negativas, o que indica que elas já eram exigidas antes da contratação. Essa parte da afirmação não é sustentada pela citação, mas é secundária e não altera a conclusão.",
+   "resposta": "**Abreu e Lima** é o instrumento cujos trechos mostram mais documentação prévia, mas a comparação vale apenas para o que foi fornecido. Nenhum trecho menciona **pareceres jurídicos** em qualquer dos quatro instrumentos.\n\n- **Abreu e Lima (Dispensa nº 150/2024):**\n  - Houve cotação com 3 fornecedores, e a proposta de menor preço foi validada por comparação [c:3].\n  - As propostas foram de R$ 14.600,00, R$ 16.500,00 e R$ 18.000,00 [c:4].\n  - Foram apresentados proposta, contrato social, CND Federal, FGTS, Simples Nacional, CNPJ e CNDT [c:4].\n  - Constam nos autos certidão de registro e quitação no CREA-PE [c:5] e certidão negativa de tributos federais [c:5].\n  - O escopo exige cópia da identidade, da certidão do conselho profissional e do certificado do Cadastro Técnico Federal junto ao IBAMA [c:6].\n- **Rio Brilhante:**\n  - Os trechos tratam de certidões como condição para cada pagamento, não como exigência prévia à contratação [c:15].\n  - Quando não houver verificação no SICAF, o contratado deve entregar provas de regularidade junto com a Nota Fiscal [c:16].\n  - O contrato remete ao Termo de Referência, ao Edital e à Proposta como anexos [c:14].\n- **Ibertioga:** o contrato remete ao Edital de Credenciamento, ao Termo de Referência, à proposta, ao requerimento e às declarações [c:8]. Os detalhes estão no Termo de Referência, que não está nos trechos [c:9].\n- **Jucurutu:** o único trecho é a cláusula de publicação de um termo aditivo [c:19]. Não há informação sobre documentação prévia.\n\nOs trechos de Ibertioga, Rio Brilhante e Jucurutu são parciais. Por isso, não é possível afirmar que esses processos tenham menos documentação no acervo completo.",
+   "buscas": [
+    "Ibertioga instrumento de compras exigências de detalhamento documental prévio cotações certidões pareceres",
+    "Rio Brilhante instrumento de compras exigências de detalhamento documental prévio cotações certidões pareceres",
+    "Abreu e Lima instrumento de compras exigências de detalhamento documental prévio cotações certidões pareceres",
+    "Jucurutu instrumento de compras exigências de detalhamento documental prévio cotações certidões pareceres"
+   ],
+   "trechos": 20,
+   "citados": [
+    "pe-abreu-lima p.4",
+    "pe-abreu-lima p.5",
+    "pe-abreu-lima p.10",
+    "pe-abreu-lima p.21",
+    "ms-rio-brilhante p.3",
+    "ms-rio-brilhante p.5",
+    "ms-rio-brilhante p.2",
+    "mg-ibertioga p.2",
+    "mg-ibertioga p.3",
+    "rn-jucurutu p.2"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 968.4,
+    "retrieve": 372.9,
+    "generate": 8461.3,
+    "total": 9802.7,
+    "first_token": 4146.7
+   },
+   "tokens": {
+    "entrada": 18948,
+    "saida": 1108,
+    "cache_lido": 0
+   },
+   "custo_usd": 0.09634,
+   "custo_juiz_usd": 0.03111
+  },
+  {
+   "id": "Q26",
+   "tipo": "valor",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A pergunta não tem resposta no acervo, e o sistema disse claramente que não encontrou a informação e que os trechos não mencionam tabela FIPE nem percentual de desconto. O objeto e o preço aparecem como contexto, sem serem apresentados como o desconto pedido. O objeto (02 camionetes 4x4 Diesel com Snorkel) é sustentado por [c:2]. O preço total e o unitário, conforme a proposta vencedora, são sustentados por [c:3].",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos do contrato nº 077/CBMRS/2024 não mencionam tabela FIPE nem percentual de desconto. Eles informam o objeto, 02 camionetes 4x4 Diesel com Snorkel [c:2], e o preço total de R$ 510.000,00, sendo R$ 255.000,00 a unidade, conforme a proposta vencedora da licitação [c:3].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rs-toyota p.1",
+    "rs-toyota p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 563.6,
+    "retrieve": 267.4,
+    "generate": 2530.5,
+    "total": 3361.5,
+    "first_token": 2275.6
+   },
+   "tokens": {
+    "entrada": 9963,
+    "saida": 228,
+    "cache_lido": 746
+   },
+   "custo_usd": 0.04238,
+   "custo_juiz_usd": 0.00601
+  },
+  {
+   "id": "Q27",
+   "tipo": "partes",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A pergunta não tem resposta no acervo, e o sistema disse claramente que não encontrou a informação. Os nomes citados são apresentados como representantes legais signatários, não como fiscal técnico, portanto não funcionam como substituto. A afirmação sobre os signatários e seus papéis é sustentada pelo trecho [c:11]. As demais frases apenas constatam ausência de informação e não exigem marcador.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos do Termo Aditivo nº 001/2025 identificam apenas os representantes legais que o assinaram: Iogo Nielson Queiroz e Silva, pelo contratante, e Josenise Moema Chaves dos Santos, pela contratada [c:11]. Também não confirmam que houve designação de fiscal técnico por portaria.",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rn-jucurutu p.2"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 533.4,
+    "retrieve": 288.0,
+    "generate": 2844.2,
+    "total": 3665.6,
+    "first_token": 2462.3
+   },
+   "tokens": {
+    "entrada": 7013,
+    "saida": 216,
+    "cache_lido": 746
+   },
+   "custo_usd": 0.03031,
+   "custo_juiz_usd": 0.0046
+  }
+ ]
+}
