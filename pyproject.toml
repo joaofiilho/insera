@@ -10,6 +10,8 @@ dependencies = [
     "insera-ingestion",
     "insera-embeddings",
     "insera-retrieval",
+    "insera-llm",
+    "insera-rag",
     "insera-api",
     "insera-worker",
 ]
@@ -24,6 +26,8 @@ insera-storage = { workspace = true }
 insera-ingestion = { workspace = true }
 insera-embeddings = { workspace = true }
 insera-retrieval = { workspace = true }
+insera-llm = { workspace = true }
+insera-rag = { workspace = true }
 insera-api = { workspace = true }
 insera-worker = { workspace = true }
 insera-testing = { workspace = true }
@@ -55,6 +59,7 @@ ignore = ["S101"]
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S105", "S106", "S608"]
 "packages/testing/**" = ["S105", "S106"]
+"eval/*.py" = ["ASYNC240"]  # scripts de linha de comando
 
 [tool.mypy]
 python_version = "3.12"
@@ -66,6 +71,8 @@ packages = [
     "insera_ingestion",
     "insera_embeddings",
     "insera_retrieval",
+    "insera_llm",
+    "insera_rag",
     "insera_api",
     "insera_worker",
     "insera_testing",
@@ -82,6 +89,8 @@ root_packages = [
     "insera_core",
     "insera_embeddings",
     "insera_retrieval",
+    "insera_llm",
+    "insera_rag",
     "insera_db",
     "insera_storage",
     "insera_ingestion",
@@ -120,9 +129,15 @@ source_modules = ["insera_retrieval"]
 forbidden_modules = ["insera_embeddings", "insera_api", "insera_worker", "insera_ingestion"]
 
 [[tool.importlinter.contracts]]
+name = "orquestração RAG não conhece adaptadores nem apps"
+type = "forbidden"
+source_modules = ["insera_rag"]
+forbidden_modules = ["insera_llm", "insera_embeddings", "insera_api", "insera_worker", "anthropic"]
+
+[[tool.importlinter.contracts]]
 name = "bibliotecas não importam apps"
 type = "forbidden"
-source_modules = ["insera_db", "insera_storage", "insera_ingestion", "insera_embeddings"]
+source_modules = ["insera_db", "insera_storage", "insera_ingestion", "insera_embeddings", "insera_llm"]
 forbidden_modules = ["insera_api", "insera_worker"]
 
 [[tool.importlinter.contracts]]

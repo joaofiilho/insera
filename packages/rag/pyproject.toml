@@ -1,0 +1,13 @@
+[project]
+name = "insera-rag"
+version = "0.1.0"
+description = "Orquestração RAG: contexto, prompt, citações e resposta"
+requires-python = ">=3.12"
+dependencies = ["insera-core", "insera-db", "insera-retrieval"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/insera_rag"]
