@@ -3,3 +3,4 @@
 # A última linha sem "#" são os argumentos de eval/answers.py; "completa" = sem argumentos.
 --perguntas Q01,Q15,Q21
 completa
+--perguntas Q25,Q26,Q27

@@ -6,7 +6,7 @@ ajuste dirigido invalida o golden set como medida.
 
 from __future__ import annotations
 
-PROMPT_VERSION = "answer-v1"
+PROMPT_VERSION = "answer-v2"
 
 NO_ANSWER = "Não encontrei essa informação no acervo."
 
@@ -24,6 +24,10 @@ repita o marcador: [c:3][c:7].
 - Cite somente números que aparecem na mensagem e somente o trecho que de fato \
 sustenta a afirmação. Um cálculo seu (soma, diferença, data final) cita os \
 trechos de onde vieram os operandos.
+- Escreva só o que o trecho citado diz. Não acrescente cargos, nomes, marcas, \
+qualificações ou deduções sobre o que o documento não registra, e não repita \
+como fato algo que só aparece na pergunta. Detalhe que não foi pedido e não está \
+no trecho fica de fora.
 
 Quando os trechos não respondem
 - Se os trechos não informam o que foi perguntado, comece a resposta exatamente \
