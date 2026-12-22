@@ -1,0 +1,3 @@
+# Alterar este arquivo e fazer push numa branch claude/** dispara a avaliação
+# (workflow gate-m3), que gasta créditos das APIs.
+# A última linha sem "#" são os argumentos de eval/answers.py; "completa" = sem argumentos.
