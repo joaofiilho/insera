@@ -15,6 +15,7 @@ from insera_db.documents import (
     set_status,
 )
 from insera_db.jobs import PostgresJobQueue, enqueue
+from insera_db.query_logs import QueryLog, insert_query_log
 from insera_db.search import SearchHit, hybrid_search
 from insera_db.session import (
     UnsafeDatabaseRoleError,
@@ -25,6 +26,7 @@ from insera_db.session import (
 
 __all__ = [
     "PostgresJobQueue",
+    "QueryLog",
     "Registration",
     "SearchHit",
     "StoredChunk",
@@ -35,6 +37,7 @@ __all__ = [
     "find_by_sha256",
     "get_document",
     "hybrid_search",
+    "insert_query_log",
     "list_documents",
     "register_upload",
     "replace_chunks",

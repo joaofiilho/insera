@@ -1,0 +1,1228 @@
+{
+ "config": {
+  "commit": "b07bac5",
+  "prompt": "answer-v1",
+  "modelo": "claude-opus-5-5",
+  "effort": "medium",
+  "planejador": "claude-haiku-5-5",
+  "juiz": "claude-sonnet-5-6"
+ },
+ "gate": false,
+ "resumo": {
+  "acerto": {
+   "ok": 27,
+   "de": 30,
+   "taxa": 0.9
+  },
+  "acerto_respondiveis": {
+   "ok": 18,
+   "de": 21,
+   "taxa": 0.857
+  },
+  "acerto_recusas": {
+   "ok": 9,
+   "de": 9,
+   "taxa": 1.0
+  },
+  "citacoes_validas": {
+   "ok": 27,
+   "de": 30,
+   "taxa": 0.9
+  },
+  "contexto_completo": {
+   "ok": 20,
+   "de": 21,
+   "taxa": 0.952
+  },
+  "contexto_completo_sem_planejador": {
+   "ok": 19,
+   "de": 21,
+   "taxa": 0.905
+  },
+  "acerto_com_contexto_completo": {
+   "ok": 18,
+   "de": 20,
+   "taxa": 0.9
+  },
+  "acerto_sem_contexto_completo": {
+   "ok": 0,
+   "de": 1,
+   "taxa": 0.0
+  },
+  "citou_pagina_esperada": {
+   "ok": 21,
+   "de": 21,
+   "taxa": 1.0
+  },
+  "latencia_ms": {
+   "p50": 4919.3,
+   "p95": 10376.1
+  },
+  "custo_respostas_usd": 1.4967,
+  "custo_juiz_usd": 0.3529
+ },
+ "perguntas": [
+  {
+   "id": "Q01",
+   "tipo": "valor",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta informa R$ 113.468,49, igual à referência, e as informações adicionais sobre despesas incluídas e forma de pagamento não a contradizem. O trecho [c:5] sustenta o número do contrato (091/2024), o valor total com referência ao quadro, as despesas incluídas e o pagamento mensal por demanda com base no valor unitário de cada procedimento. Todas as afirmações factuais têm marcador.",
+   "resposta": "O valor total do Contrato nº 091/2024 é de **R$ 113.468,49** (cento e treze mil, quatrocentos e sessenta e oito reais e quarenta e nove centavos), conforme o quadro de itens [c:5]. Esse valor inclui todas as despesas diretas e indiretas, inclusive tributos, encargos, frete e seguro [c:5]. O pagamento é feito por demanda de serviço prestado, apurada mensalmente, com base no valor unitário de cada procedimento credenciado [c:5].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "mg-ibertioga p.3"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 768.7,
+    "retrieve": 308.0,
+    "generate": 3842.7,
+    "total": 4919.3,
+    "first_token": 3564.9
+   },
+   "tokens": {
+    "entrada": 12542,
+    "saida": 451,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.05714,
+   "custo_juiz_usd": 0.00642
+  },
+  {
+   "id": "Q02",
+   "tipo": "valor",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta informa o valor unitário de R$ 2.440,38 por licença, igual à referência, com as 416 licenças. As informações extras conferem com os trechos: o total de R$ 1.015.198,08 corresponde a 416 × 2.440,38, e o objeto inclui suporte técnico e garantia. O trecho [c:2] sustenta os valores, a quantidade e o objeto. O trecho [c:6] sustenta os preços fixos por um ano contado de 11/09/2024 (data do orçamento estimado) e o reajuste posterior pelo ICTI. Todas as afirmações factuais têm marcador.",
+   "resposta": "O valor unitário é de **R$ 2.440,38 por licença** da VMware vSphere Foundation, com valor total de R$ 1.015.198,08 [c:2]. Esse total corresponde às 416 licenças contratadas (416 × R$ 2.440,38) [c:2]. O objeto inclui, além das licenças, o Serviço de Suporte Técnico e Garantia para elas [c:2]. Os preços são fixos por um ano a partir de 11/09/2024 e, depois disso, são reajustados pelo ICTI [c:6].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rj-inpi p.1",
+    "rj-inpi p.2"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 680.2,
+    "retrieve": 300.4,
+    "generate": 3261.0,
+    "total": 4241.7,
+    "first_token": 2690.8
+   },
+   "tokens": {
+    "entrada": 10426,
+    "saida": 343,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.04651,
+   "custo_juiz_usd": 0.00852
+  },
+  {
+   "id": "Q03",
+   "tipo": "valor",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta traz o total de R$ 3.375,63 e a divisão entre fluido hidráulico (R$ 3.015,63) e graxa (R$ 360,00), como na referência. Os trechos sustentam as afirmações: [c:2] traz o número da NE e o órgão emitente, [c:3] e [c:8] trazem o total, e [c:9] traz os itens, quantidades e valores unitários e totais. Todas as afirmações factuais têm marcador.",
+   "resposta": "O valor total da Nota de Empenho nº 3196/2023, emitida pelo Centro de Intendência da Marinha em São Pedro da Aldeia, é de **R$ 3.375,63** [c:2][c:3][c:8].\n\nEsse total se divide em dois itens:\n- **Fluido hidráulico** (item 00052): 17 unidades a R$ 177,39, totalizando R$ 3.015,63 [c:9].\n- **Graxa** (item 00294): 1 unidade a R$ 360,00 [c:9].",
+   "buscas": [
+    "Nota de Empenho nº 3196/2023 Marinha São Pedro da Aldeia valor fluido hidráulico",
+    "Nota de Empenho nº 3196/2023 Marinha São Pedro da Aldeia valor graxa"
+   ],
+   "trechos": 16,
+   "citados": [
+    "rj-marinha p.1",
+    "rj-marinha p.1",
+    "rj-marinha p.2",
+    "rj-marinha p.2"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 920.4,
+    "retrieve": 379.0,
+    "generate": 2995.3,
+    "total": 4294.6,
+    "first_token": 2934.1
+   },
+   "tokens": {
+    "entrada": 6477,
+    "saida": 371,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.02967,
+   "custo_juiz_usd": 0.00702
+  },
+  {
+   "id": "Q04",
+   "tipo": "valor",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta informa o total de R$ 510.000,00 e o valor unitário de R$ 255.000,00, iguais aos da referência. O trecho [c:2] identifica o objeto do Contrato nº 077/CBMRS/2024 (2 camionetes 4x4 diesel com snorkel). O trecho [c:3] sustenta o preço total, o unitário e a inclusão de despesas diretas e indiretas, tributos, encargos, frete e seguro. Todas as afirmações factuais têm marcador.",
+   "resposta": "A aquisição das 2 camionetes 4x4 diesel com snorkel custou **R$ 510.000,00**, sendo R$ 255.000,00 por unidade [c:2][c:3]. Esse valor inclui todas as despesas diretas e indiretas da execução do objeto, como tributos, encargos, frete e seguro [c:3].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rs-toyota p.1",
+    "rs-toyota p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 652.4,
+    "retrieve": 261.9,
+    "generate": 1910.3,
+    "total": 2824.6,
+    "first_token": 1966.3
+   },
+   "tokens": {
+    "entrada": 8996,
+    "saida": 174,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.0374,
+   "custo_juiz_usd": 0.00484
+  },
+  {
+   "id": "Q05",
+   "tipo": "valor",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta traz o valor de R$ 3.420,00, com 5 monitores LG/24BL550J a R$ 684,00 cada, igual à referência. O trecho [c:4] sustenta o número da autorização, a quantidade, o modelo, o preço unitário e o total. O trecho [c:2] sustenta a informação adicional de que o empenho 4521.2025 tem o mesmo valor de R$ 3.420,00. Não há afirmação factual sem marcador.",
+   "resposta": "O valor total da Autorização de Fornecimento nº 331254/2025 é **R$ 3.420,00**, correspondente a 5 unidades do monitor LG/24BL550J a R$ 684,00 cada [c:4]. O mesmo valor consta no empenho 4521.2025 [c:2].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "sc-cisnordeste p.2",
+    "sc-cisnordeste p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 715.6,
+    "retrieve": 449.5,
+    "generate": 1976.0,
+    "total": 3141.2,
+    "first_token": 2275.0
+   },
+   "tokens": {
+    "entrada": 11471,
+    "saida": 162,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.04704,
+   "custo_juiz_usd": 0.0081
+  },
+  {
+   "id": "Q06",
+   "tipo": "prazo_vigencia",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta traz o essencial da referência: a vigência começa na assinatura e termina 180 dias após o fim do prazo de execução, de 210 dias contados da data fixada na Ordem de Serviço. Os acréscimos (termo final sem convocação para o aceite da Ordem de Serviço, prorrogação automática e consequências da culpa do contratado) são compatíveis com os trechos. As citações [c:1] e [c:9] sustentam os prazos, [c:9] a regra da falta de convocação, [c:2] a prorrogação e [c:7] a assinatura da construtora. Em [c:3] constam a mora, as sanções e a possibilidade de extinção; a condição de culpa vem do item 5.2.1, em [c:2], citado na frase imediatamente anterior. A frase-síntese sem marcador apenas recapitula o que já foi citado.",
+   "resposta": "A vigência começa na assinatura do contrato e termina **180 dias após o fim do prazo de execução**, que é de **210 dias** contados da data fixada na Ordem de Serviço [c:1][c:9]. Assim, a vigência cobre o período até o início da execução, mais 210 dias de execução, mais 180 dias, e sua duração total em dias depende da data da Ordem de Serviço.\n\nSe o contratante não convocar o contratado para assinar o aceite da Ordem de Serviço, a vigência termina 180 dias após a assinatura do contrato [c:9].\n\nA vigência é prorrogada automaticamente quando o objeto não é concluído no prazo [c:2]. Se o atraso for culpa do contratado, ele fica em mora e sujeito a sanções, e a Administração pode optar por extinguir o contrato [c:3].\n\nOs trechos não informam a data da Ordem de Serviço, por isso não é possível calcular a data final da vigência. Há registro de assinatura da Construtora Planespaco Ltda em 28/02/2024 [c:7], mas os trechos não confirmam se essa é a data de assinatura do contrato.",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "pr-maringa p.3",
+    "pr-maringa p.14",
+    "pr-maringa p.3",
+    "pr-maringa p.3",
+    "pr-maringa p.13"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 654.0,
+    "retrieve": 260.4,
+    "generate": 4883.7,
+    "total": 5798.1,
+    "first_token": 2710.1
+   },
+   "tokens": {
+    "entrada": 5671,
+    "saida": 542,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.03146,
+   "custo_juiz_usd": 0.01359
+  },
+  {
+   "id": "Q07",
+   "tipo": "prazo_vigencia",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta informa a prorrogação de 8 meses e o período de 27/07/2025 a 26/03/2026, conforme a referência e sem contradições. Os trechos citados sustentam as afirmações: [c:5] e [c:6] trazem o número do contrato (275/2025), a prorrogação de vigência, o objeto de adequação de estradas vicinais em Jucurutu/RN e o prazo de oito meses; [c:7] traz o período de vigência do aditivo.",
+   "resposta": "A prorrogação é de **oito (08) meses**: o termo aditivo prorroga o prazo de vigência do Contrato nº 275/2025, destinado à adequação de estradas vicinais na zona rural de Jucurutu/RN [c:5][c:6]. A vigência do aditivo vai de 27 de julho de 2025 a 26 de março de 2026 [c:7].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 686.2,
+    "retrieve": 250.5,
+    "generate": 1749.3,
+    "total": 2686.0,
+    "first_token": 1774.1
+   },
+   "tokens": {
+    "entrada": 6789,
+    "saida": 193,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.02898,
+   "custo_juiz_usd": 0.00575
+  },
+  {
+   "id": "Q08",
+   "tipo": "prazo_vigencia",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A pergunta não tem resposta no acervo, e o sistema disse claramente que não encontrou o prazo de entrega ou execução, sem apresentar data ou prazo substituto. A menção de que a Ata e o Pregão podem conter o prazo está apresentada apenas como possibilidade. Os dados sobre a nota (número, data, credor, valor e objeto) constam no trecho [c:1]. As referências à Ata de Registro de Preços nº 47/2023, ao Pregão Eletrônico nº 7/2023 e ao Processo Sei nº 2861/2023-75 constam no trecho [c:2].",
+   "resposta": "Não encontrei essa informação no acervo. A Nota de Empenho 25101.0001.23.00286-0, emitida em 20/12/2023 para a G.M.A.N Comércio e Serviços Ltda - ME no valor de R$ 38.043,00, descreve o serviço de dedetização com limpeza das caixas d'água, mas não traz prazo de entrega ou de execução [c:1]. O empenho remete à Ata de Registro de Preços nº 47/2023 e ao Pregão Eletrônico nº 7/2023 (Processo Sei nº 2861/2023-75), que podem conter esse prazo, mas não estão entre os trechos disponíveis [c:2].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rr-mprr p.1",
+    "rr-mprr p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 627.8,
+    "retrieve": 277.1,
+    "generate": 3634.4,
+    "total": 4539.3,
+    "first_token": 2835.8
+   },
+   "tokens": {
+    "entrada": 10293,
+    "saida": 383,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.04673,
+   "custo_juiz_usd": 0.00953
+  },
+  {
+   "id": "Q09",
+   "tipo": "prazo_vigencia",
+   "sem_resposta": false,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta abre dizendo que não encontrou a informação, porque os trechos não mostram o número 067/2025. Em seguida, porém, entrega o essencial da referência: vigência de 12 meses contados da assinatura, assinaturas em 29/05/2025, término por volta de 29/05/2026 e ausência de data de término expressa. A ressalva sobre o número torna a resposta hesitante, mas não contradiz a referência quanto às datas. As afirmações com marcador são sustentadas: o contratante e o contratado em [c:1], a vigência e a prorrogação em [c:3], e as quatro assinaturas, a última às 15:46, em [c:11]. As frases sem marcador apenas apontam o que não consta.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos não mostram o número 067/2025, então não consigo confirmar que se trata desse contrato.\n\nHá um contrato do Fundo Municipal de Assistência Social de Rio Brilhante com João Manoel Gabriel [c:1]. Sua vigência é de 12 meses, contados da assinatura, e pode ser prorrogada [c:3]. As quatro assinaturas digitais foram feitas em 29/05/2025, a última às 15:46 [c:11]. Por esse cálculo, a vigência iria de 29/05/2025 a cerca de 29/05/2026 [c:3][c:11]. O contrato não informa uma data de término expressa.",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "ms-rio-brilhante p.1",
+    "ms-rio-brilhante p.2",
+    "ms-rio-brilhante p.11"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 766.6,
+    "retrieve": 320.9,
+    "generate": 6268.8,
+    "total": 7356.4,
+    "first_token": 5600.7
+   },
+   "tokens": {
+    "entrada": 9471,
+    "saida": 707,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.04996,
+   "custo_juiz_usd": 0.01508
+  },
+  {
+   "id": "Q10",
+   "tipo": "prazo_vigencia",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A pergunta não tem resposta no acervo. O sistema diz claramente que não encontrou a informação e explica que as condições de suporte e garantia remetem ao Termo de Referência. Os prazos que menciona (vigência de 36 meses e validade da apólice) aparecem expressamente separados do prazo de garantia e suporte das licenças, sem servir de substituto.\n\nAs citações sustentam as afirmações. [c:1] traz o objeto e a remissão ao Termo de Referência. [c:12] menciona a eventual garantia do produto ou serviço prevista no Termo de Referência; a paráfrase omite o \"eventual\", sem mudar o essencial. [c:2] sustenta a vigência, [c:8] o seguro-garantia de 5% e [c:9] a validade da apólice.",
+   "resposta": "Não encontrei essa informação no acervo. O objeto do contrato inclui o Serviço de Suporte Técnico e Garantia para as 416 licenças VMware vSphere Foundation, mas as condições ficam remetidas ao Termo de Referência, que não está entre os trechos [c:1]. O contrato também diz que a garantia do produto ou serviço é a prevista especificamente no Termo de Referência [c:12].\n\nHá prazos relacionados que não devem ser confundidos com o prazo de suporte e garantia das licenças:\n- **Vigência do contrato:** 36 meses a partir da assinatura [c:2].\n- **Garantia de execução:** seguro-garantia de 5% do valor total do contrato [c:8]. A apólice deve valer durante a vigência do contrato e por 90 dias após o seu término [c:9].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rj-inpi p.1",
+    "rj-inpi p.8",
+    "rj-inpi p.2",
+    "rj-inpi p.6",
+    "rj-inpi p.6"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 736.0,
+    "retrieve": 285.7,
+    "generate": 4063.6,
+    "total": 5085.4,
+    "first_token": 2878.9
+   },
+   "tokens": {
+    "entrada": 11260,
+    "saida": 451,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.05202,
+   "custo_juiz_usd": 0.01442
+  },
+  {
+   "id": "Q11",
+   "tipo": "partes",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta traz o CNPJ 42.949.060/0001-03 e a razão social CAROLINA A DANTAS DO VALE LTDA, iguais à referência. As informações extras (grafias divergentes, nome fantasia e responsável técnica) não contradizem a referência nem os trechos. Os trechos citados sustentam as afirmações: comprovante do CNPJ e nota de empenho para razão social e CNPJ; comunicação interna, despacho e autorização para \"CAROLINA ALENCAR DO VALE\"; certidão do CREA-PE e certificado do FGTS para \"CAROLINA ALENCAR D DO VALE\"; comprovante para o nome fantasia; certidão para a responsável técnica. Não há afirmação factual relevante sem marcador.",
+   "resposta": "A contratada tem o **CNPJ 42.949.060/0001-03** e a razão social **CAROLINA A DANTAS DO VALE LTDA**, conforme o comprovante de inscrição no CNPJ [c:9] e a nota de empenho de R$ 14.600,00 [c:1].\n\nO próprio comprovante do CNPJ grafa o nome abreviado (\"A\"), sem a forma por extenso [c:9]. Outros documentos do processo dão grafias diferentes:\n- \"CAROLINA ALENCAR DO VALE\" na comunicação interna, no despacho e na autorização [c:2][c:5][c:6];\n- \"CAROLINA ALENCAR D DO VALE\" na certidão do CREA-PE e no certificado do FGTS [c:7][c:10].\n\nO nome fantasia é FLORA DO VALE CONSULTORIA E ASSESSORIA AMBIENTAL [c:9]. A responsável técnica é a engenheira florestal CAROLINA ALENCAR DANTAS DO VALE [c:8].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "pe-abreu-lima p.11",
+    "pe-abreu-lima p.1",
+    "pe-abreu-lima p.1",
+    "pe-abreu-lima p.4",
+    "pe-abreu-lima p.5",
+    "pe-abreu-lima p.9",
+    "pe-abreu-lima p.12",
+    "pe-abreu-lima p.10"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 660.6,
+    "retrieve": 287.4,
+    "generate": 5894.1,
+    "total": 6842.1,
+    "first_token": 4039.7
+   },
+   "tokens": {
+    "entrada": 13256,
+    "saida": 688,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.06472,
+   "custo_juiz_usd": 0.02422
+  },
+  {
+   "id": "Q12",
+   "tipo": "partes",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta identifica o Coronel QOEM Eduardo Estevam Camargo Rodrigues, Comandante-Geral do CBMRS, como na referência. Os trechos [c:1] e [c:7] sustentam o nome, o cargo e a representação do Estado como contratante. O trecho [c:11] traz o nome, o CPF, a data e hora 24/12/2024 11:40:39 GMT-03:00 e a indicação \"assinatura válida\", o que sustenta a afirmação sobre a assinatura eletrônica.",
+   "resposta": "A autoridade signatária pelo contratante é o Coronel QOEM **Eduardo Estevam Camargo Rodrigues**, Comandante-Geral do Corpo de Bombeiros Militar do Rio Grande do Sul, que representa o Estado do Rio Grande do Sul no contrato [c:1][c:7]. Ele assinou digitalmente o documento em 24/12/2024, às 11:40:39 (GMT-03:00), com assinatura registrada como válida [c:11].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rs-toyota p.1",
+    "rs-toyota p.6",
+    "rs-toyota p.7"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 568.7,
+    "retrieve": 296.9,
+    "generate": 2298.4,
+    "total": 3164.1,
+    "first_token": 1961.2
+   },
+   "tokens": {
+    "entrada": 6878,
+    "saida": 264,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.03078,
+   "custo_juiz_usd": 0.00738
+  },
+  {
+   "id": "Q13",
+   "tipo": "partes",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta identifica o CINCATARINA como Órgão Gerenciador e o CISNORDESTE como Órgão Participante, o que coincide com a referência. A ressalva de que a AF não usa os termos \"unidade gestora\" ou \"interveniente\" não contradiz os trechos. Quanto às citações, [c:1] sustenta os papéis dos dois consórcios e os dados de faturamento e entrega em Joinville em nome do CISNORDESTE. [c:4] sustenta a autorização prévia do CINCATARINA para alterações excepcionais. [c:3] sustenta a possibilidade de o Órgão Gerenciador optar pela extinção do contrato quando há atraso por culpa do contratado. Não há afirmação factual relevante sem marcador.",
+   "resposta": "A AF não usa os termos \"unidade gestora\" ou \"interveniente\". O órgão que cumpre esse papel é o **Consórcio Interfederativo Santa Catarina (CINCATARINA)**, indicado como Órgão Gerenciador da licitação compartilhada. O **CISNORDESTE** aparece como Órgão Participante [c:1].\n\nO papel de gestor do CINCATARINA aparece em dois pontos:\n- Alterações excepcionais de especificações, marcas/modelos e valores precisam de sua autorização prévia [c:4].\n- Em caso de atraso por culpa do contratado, cabe a ele optar pela extinção do contrato [c:3].\n\nO faturamento e a entrega, porém, ficam a cargo do CISNORDESTE, em Joinville (SC) [c:1].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "sc-cisnordeste p.1",
+    "sc-cisnordeste p.2",
+    "sc-cisnordeste p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 750.2,
+    "retrieve": 308.2,
+    "generate": 5962.0,
+    "total": 7020.4,
+    "first_token": 4864.1
+   },
+   "tokens": {
+    "entrada": 12113,
+    "saida": 609,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.05861,
+   "custo_juiz_usd": 0.01343
+  },
+  {
+   "id": "Q14",
+   "tipo": "partes",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta identifica as duas partes da referência, o Município de Jucurutu/RN como contratante e Josenise Moema Chaves dos Santos Ltda, CNPJ 36.170.873/0001-90, como contratada. Os dados adicionais sobre CNPJ do município, endereços, representantes, prazo de oito meses e assinaturas conferem com os trechos. As citações sustentam as afirmações: [c:5] e [c:6] o objeto e o prazo, [c:3] a contratante, [c:4] a contratada, e [c:11] e [c:12] as assinaturas. Nenhuma afirmação factual ficou sem marcador.",
+   "resposta": "As partes do Primeiro Termo Aditivo, que prorroga o Contrato nº 275/2025 por mais oito meses [c:5][c:6], são:\n\n- **Contratante:** Município de Jucurutu/RN, CNPJ 08.095.283/0001-04, com sede na Praça João Eufrásio de Medeiros, nº 14, Centro, representado pelo Prefeito Municipal, Sr. Iogo Nielson Queiroz e Silva [c:3].\n- **Contratada:** Josenise Moema Chaves dos Santos LTDA, CNPJ 36.170.873/0001-90, sediada na rua Caminho das Conchas, nº 180, Cajupiranga, Parnamirim/RN, representada por Josenise Moema Chaves dos Santos [c:4].\n\nOs dois representantes assinaram o termo [c:11][c:12].",
+   "buscas": [
+    "Partes envolvidas no Contrato nº 275/2025 de Jucurutu",
+    "Partes envolvidas no termo de prorrogação do Contrato nº 275/2025 de Jucurutu"
+   ],
+   "trechos": 12,
+   "citados": [
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.2",
+    "rn-jucurutu p.3"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 855.6,
+    "retrieve": 338.1,
+    "generate": 3476.2,
+    "total": 4669.9,
+    "first_token": 2621.6
+   },
+   "tokens": {
+    "entrada": 6779,
+    "saida": 515,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.0341,
+   "custo_juiz_usd": 0.01075
+  },
+  {
+   "id": "Q15",
+   "tipo": "multa",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A pergunta não tem resposta no acervo, e o sistema diz claramente que não encontrou a informação sobre o contrato de Ibertioga. O percentual de 0,33% é apresentado expressamente como de outro contrato, o de Piranhas (GO), e não como substituto. As afirmações sobre Ibertioga (valor, pagamento e remissões ao Termo de Referência) são sustentadas por [c:12]. A multa escalonada e a identificação do Contrato nº 091/2024 de Piranhas são sustentadas por [c:2]. A frase final apenas reafirma a distinção já citada.",
+   "resposta": "Não encontrei essa informação no acervo. O trecho do Contrato nº 091/2024 de Ibertioga trata apenas de preço (R$ 113.468,49) e pagamento e remete prazo de pagamento, reajuste e obrigações das partes ao Termo de Referência anexo, que não está entre os trechos disponíveis [c:12].\n\nHá outro Contrato nº 091/2024, do Município de Piranhas (GO), com multa moratória escalonada que começa em 0,33% por dia de atraso injustificado até o 5º dia [c:2]. Esse percentual pertence ao contrato de Piranhas e não ao de Ibertioga.",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "mg-ibertioga p.3",
+    "go-piranhas p.9"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 540.9,
+    "retrieve": 300.8,
+    "generate": 3777.9,
+    "total": 4619.7,
+    "first_token": 2915.6
+   },
+   "tokens": {
+    "entrada": 12063,
+    "saida": 384,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.0539,
+   "custo_juiz_usd": 0.01196
+  },
+  {
+   "id": "Q16",
+   "tipo": "multa",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta confirma a previsão de multa de 10% a 30% sobre o valor adjudicado, na inexecução parcial que cause grave dano à Administração, aos serviços públicos ou ao interesse coletivo, como na referência. Os acréscimos sobre inexecução total, forma de cobrança e cumulação não contradizem a referência nem os trechos. As afirmações marcadas têm apoio: [c:6] e [c:7] trazem o percentual e a hipótese, [c:4] o rol de sanções, [c:8] a multa por inexecução total, [c:3] o desconto ou cobrança e [c:12] a cumulação. A observação sobre a ausência do termo \"compensatória\" não precisa de marcador.",
+   "resposta": "Sim. O contrato prevê multa de 10% a 30% sobre o valor adjudicado em caso de inexecução parcial da obrigação assumida que cause grave dano à Administração, ao funcionamento dos serviços públicos ou ao interesse coletivo [c:6][c:7]. Ela está entre as sanções que o CONTRATANTE pode aplicar pela inexecução total ou parcial do contrato [c:4].\n\nOs trechos não usam a expressão \"compensatória\" para essa multa. A inexecução total tem multa própria, sobre o valor total do contrato [c:8]. A multa pode ser descontada dos pagamentos ou da garantia, ou cobrada judicialmente [c:3]. Também pode ser aplicada junto com advertência, impedimento de licitar e contratar ou declaração de inidoneidade [c:12].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "pr-maringa p.23",
+    "pr-maringa p.24",
+    "pr-maringa p.23",
+    "pr-maringa p.24",
+    "pr-maringa p.23",
+    "pr-maringa p.25"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 704.5,
+    "retrieve": 276.0,
+    "generate": 4628.2,
+    "total": 5608.6,
+    "first_token": 3499.7
+   },
+   "tokens": {
+    "entrada": 5716,
+    "saida": 512,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.03108,
+   "custo_juiz_usd": 0.01067
+  },
+  {
+   "id": "Q17",
+   "tipo": "reajuste",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta identifica o ICTI, mantido pelo IPEA, como na referência. Os detalhes adicionais (prazo de um ano a partir de 11/09/2024, aplicação após a anualidade independentemente de pedido, apostilamento e substituição do índice) estão de acordo com o trecho [c:2]. As partes contratantes constam em [c:1], e todas as afirmações factuais têm marcador que as sustenta.",
+   "resposta": "O Contrato nº 025/2024, firmado entre o INPI e a empresa N. R. G. dos S. Tec, adota o **Índice de Custos de Tecnologia da Informação (ICTI)**, mantido pela Fundação Instituto de Pesquisa Econômica Aplicada (IPEA) [c:1][c:2].\n\n- **Período fixo:** os preços são fixos e irreajustáveis por um ano, contado da data do orçamento estimado, 11/09/2024 [c:2].\n- **Aplicação:** após esse ano, o contratante aplica o reajuste independentemente de pedido do contratado, somente para obrigações iniciadas e concluídas depois da anualidade [c:2].\n- **Formalização:** o reajuste é feito por apostilamento [c:2].\n- **Índice extinto:** se o ICTI deixar de existir, vale o substituto definido pela legislação. Sem previsão legal, as partes escolhem novo índice oficial por termo aditivo [c:2].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rj-inpi p.1",
+    "rj-inpi p.2"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 509.9,
+    "retrieve": 286.5,
+    "generate": 3937.0,
+    "total": 4733.5,
+    "first_token": 1975.4
+   },
+   "tokens": {
+    "entrada": 10295,
+    "saida": 422,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.04762,
+   "custo_juiz_usd": 0.00826
+  },
+  {
+   "id": "Q18",
+   "tipo": "reajuste",
+   "sem_resposta": false,
+   "status": "no_answer",
+   "acerto": false,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A referência afirma que há previsão de reequilíbrio (6.1, k: resposta ao pedido em 30 dias) e de reajuste pelo IPCA após 12 meses (5.1). A resposta começa dizendo que não encontrou a informação no acervo, não confirma que se trata do contrato nº 067/2025 e diz que não há cláusula própria de reequilíbrio. Embora depois mencione o prazo de 30 dias e o reajuste, ela não dá a resposta afirmativa e trata como ausente uma informação que existe. Quanto às citações, o reajuste está em [c:1], o prazo de 30 dias em [c:2] e o regime de alterações contratuais em [c:4]. As constatações de ausência não exigem marcador.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos do contrato do Fundo Municipal de Assistência Social de Rio Brilhante não mostram o número do contrato, então não consigo confirmar que se trata do nº 067/2025 [c:1].\n\nNesse contrato, os trechos não trazem uma cláusula própria de reequilíbrio, mas tratam do tema em outros pontos:\n- **Reajuste:** os preços são fixos durante a vigência e, após 12 meses, podem ser reajustados pelo IPCA [c:1].\n- **Pedido de reequilíbrio:** a contratante deve responder ao pedido de repactuação de preços ou de restabelecimento do equilíbrio econômico-financeiro em 30 dias contados do protocolo [c:2].\n- **Alterações contratuais:** seguem os arts. 124 e seguintes da Lei nº 14.133/2021 [c:4].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "ms-rio-brilhante p.3",
+    "ms-rio-brilhante p.3",
+    "ms-rio-brilhante p.6"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 572.1,
+    "retrieve": 269.1,
+    "generate": 5187.9,
+    "total": 6029.1,
+    "first_token": 3676.0
+   },
+   "tokens": {
+    "entrada": 10933,
+    "saida": 607,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.05381,
+   "custo_juiz_usd": 0.01105
+  },
+  {
+   "id": "Q19",
+   "tipo": "rescisao",
+   "sem_resposta": false,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta abre com \"Não encontrei essa informação\", mas em seguida entrega o essencial da referência: o contrato não lista hipóteses próprias e permite a extinção antecipada por interesse da Administração nas hipóteses do art. 137 da Lei 14.133/2021, com as consequências do art. 139, decisão motivada, contraditório e ampla defesa. A menção à cláusula 12.3.5 é compatível com a referência. As afirmações marcadas com [c:4] e [c:3] estão sustentadas pelos trechos. As observações sobre o que não consta nos trechos não exigem marcador.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos do Contrato nº 077/CBMRS/2024 não listam hipóteses próprias de rescisão por interesse público. Apenas dizem que o contrato pode ser extinto antecipadamente por interesse da Administração nas hipóteses do art. 137 da Lei Federal nº 14.133/2021, com as consequências do art. 139, por decisão formalmente motivada e com contraditório e ampla defesa ao contratado [c:4]. A cláusula de sanções também remete aos casos dos incisos do caput do art. 137 para a rescisão unilateral por ato formal da Administração [c:3], mas o texto desse artigo não está nos trechos.",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rs-toyota p.5",
+    "rs-toyota p.4"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 813.3,
+    "retrieve": 337.3,
+    "generate": 5477.8,
+    "total": 6628.4,
+    "first_token": 4777.0
+   },
+   "tokens": {
+    "entrada": 10256,
+    "saida": 655,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.0521,
+   "custo_juiz_usd": 0.00935
+  },
+  {
+   "id": "Q20",
+   "tipo": "rescisao",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A resposta diz claramente que a informação não foi encontrada e explica que de Jucurutu só há o termo aditivo, sem o contrato originário. As cláusulas de retenção de Rio Brilhante e do HUM são identificadas como de outros contratos e não são apresentadas como resposta. A frase \"não se aplica ao de Jucurutu\" é ambígua, mas no contexto indica que essas cláusulas alheias não regem o contrato de Jucurutu, e não que ele não preveja retenção. Os trechos citados sustentam a prorrogação por oito meses, a vigência, a ratificação das demais cláusulas e a retenção limitada aos prejuízos nos dois outros contratos.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos de Jucurutu são apenas do Primeiro Termo Aditivo, que prorroga a execução das estradas vicinais por mais oito meses [c:5], com vigência de 27/07/2025 a 26/03/2026 [c:6]. O aditivo mantém e ratifica as demais cláusulas do contrato originário [c:8], mas esse contrato não está entre os trechos.\n\nA retenção de créditos limitada aos prejuízos causados aparece em outros contratos, como o do Fundo Municipal de Assistência Social de Rio Brilhante [c:1] e o Contrato nº 028/2024 do HUM [c:3], e não se aplica ao de Jucurutu.",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.2",
+    "ms-rio-brilhante p.9",
+    "pr-maringa p.23"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 634.1,
+    "retrieve": 286.2,
+    "generate": 4229.4,
+    "total": 5149.7,
+    "first_token": 3341.4
+   },
+   "tokens": {
+    "entrada": 8504,
+    "saida": 465,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.04127,
+   "custo_juiz_usd": 0.01423
+  },
+  {
+   "id": "Q21",
+   "tipo": "comparacao",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta indica o contrato do INPI como o de maior valor e a diferença de R$ 216.302,64, o que coincide com a referência e com a conta (1.015.198,08 − 798.895,44). Os valores são sustentados por [c:4] e [c:11]. O reajuste pelo ICTI após um ano da data do orçamento estimado (11/09/2024) está em [c:6]. A atualização monetária das faturas em atraso após 30 dias da protocolização está em [c:18]. A informação extra não contradiz a referência nem os trechos.",
+   "resposta": "O contrato do INPI tem o maior impacto financeiro, com valor total de R$ 1.015.198,08 [c:4]. O contrato da UEM/Hospital Universitário Regional de Maringá tem valor global de R$ 798.895,44 [c:11]. A diferença absoluta é de **R$ 216.302,64** [c:4][c:11].\n\nA comparação considera apenas os valores iniciais. O contrato do INPI prevê reajuste pelo ICTI após um ano contado de 11/09/2024 [c:6], e no contrato da UEM incide atualização monetária sobre faturas pagas com atraso superior a 30 dias [c:18].",
+   "buscas": [
+    "Valor e condições do contrato da UEM (R$ 798.895,44): objeto, vigência e pagamentos",
+    "Valor e condições do contrato do INPI (R$ 1.015.198,08): objeto, vigência e pagamentos"
+   ],
+   "trechos": 20,
+   "citados": [
+    "rj-inpi p.2",
+    "pr-maringa p.3",
+    "rj-inpi p.2",
+    "pr-maringa p.9"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 824.6,
+    "retrieve": 489.8,
+    "generate": 4585.9,
+    "total": 5900.3,
+    "first_token": 4148.9
+   },
+   "tokens": {
+    "entrada": 13512,
+    "saida": 568,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.06173,
+   "custo_juiz_usd": 0.01009
+  },
+  {
+   "id": "Q22",
+   "tipo": "comparacao",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta indica o INPI como o de maior custo unitário, com R$ 2.440,38 por licença contra R$ 684,00 por monitor no CINCATARINA, como na referência. Os cálculos adicionais conferem: a diferença é de R$ 1.756,38 e a razão é de cerca de 3,6. Os trechos citados sustentam os preços unitários, as quantidades (416 licenças e 5 monitores), os totais, o modelo do monitor e a inclusão de suporte técnico e garantia. As afirmações factuais têm marcadores.",
+   "resposta": "O contrato do **INPI** tem o maior custo unitário: **R$ 2.440,38 por licença** da Suíte VMware vSphere Foundation [c:4]. Na autorização de fornecimento do CINCATARINA, cada monitor LG 24BL550J custa **R$ 684,00** [c:2].\n\nA diferença é de **R$ 1.756,38 por unidade**, cerca de 3,6 vezes mais no INPI [c:4][c:2].\n\nOs objetos são de natureza diferente. No INPI, o valor unitário cobre licenças de software com suporte técnico e garantia, em 416 unidades, num total de R$ 1.015.198,08 [c:4][c:5]. No CINCATARINA, trata-se de um equipamento físico, em 5 unidades, num total de R$ 3.420,00 [c:2].",
+   "buscas": [
+    "Contrato de TI e equipamentos do INPI: valor total, quantidade de itens e custo unitário por item",
+    "Contrato de TI e equipamentos da CINCATARINA: valor total, quantidade de itens e custo unitário por item"
+   ],
+   "trechos": 16,
+   "citados": [
+    "rj-inpi p.1",
+    "sc-cisnordeste p.2",
+    "rj-inpi p.2"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 919.5,
+    "retrieve": 968.9,
+    "generate": 4389.4,
+    "total": 6277.8,
+    "first_token": 4119.2
+   },
+   "tokens": {
+    "entrada": 13372,
+    "saida": 555,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.06099,
+   "custo_juiz_usd": 0.00997
+  },
+  {
+   "id": "Q23",
+   "tipo": "comparacao",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": false,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": false,
+   "contexto_completo_sem_planejador": false,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta é incorreta por estar muito incompleta frente à referência. Na inexigibilidade, omite Juiz de Fora (vale-transporte). Na dispensa, omite Abreu e Lima. Na concorrência, omite Jucurutu. No pregão eletrônico, traz apenas Manaus e Presidente Bernardes, omitindo Mata de São João, Piranhas, Marinha, INPI, MP de Roraima e bombeiros do RS. Também não classifica o STM como pregão eletrônico, afirmando que a modalidade não consta nos trechos. Quanto às citações, as afirmações factuais têm marcadores e são sustentadas pelos trechos citados: Ibertioga, CEMIG, CREMESP, Lagoa da Canoa, Rio Brilhante, Maringá, o projeto básico de Manaus, Presidente Bernardes e os temas da ata do STM. A observação de que a modalidade do STM não é informada é uma constatação de ausência e dispensa marcador.",
+   "resposta": "**Inexigibilidade / credenciamento**\n- **Ibertioga/MG:** o Contrato nº 091/2024 decorre da Inexigibilidade nº 05/2024 e do Credenciamento nº 01/2024. Fundamenta-se no art. 74, IV c/c art. 79, I da Lei 14.133/2021, para serviços de oficina mecânica, borracharia e geometria veicular [c:2]. A vigência é de 12 meses contados da assinatura [c:4].\n- **CEMIG/UFVJM:** o contrato de compra de energia foi autorizado pelo ato de Inexigibilidade nº 90.010/2024 e se vincula ao termo de inexigibilidade [c:16].\n\n**Dispensa**\n- **CREMESP:** a compra de um carro abastecedor, no valor de R$ 1.382,20, foi feita por dispensa com base no art. 75, II da Lei 14.133/2021 (Dispensa Eletrônica 90108/2024) [c:5][c:7].\n- **Lagoa da Canoa/AL:** foi ratificada a Dispensa nº 013/2024, também pelo art. 75, II, para oficinas de gastronomia no valor de R$ 13.250,00 [c:20].\n- **Rio Brilhante/MS:** o contrato decorre da Dispensa nº 036/2024, combinada com a Chamada Pública nº 004/2024, em regime de execução indireta. É regido pela Lei 14.133/2021 e pela Lei 14.628/2023 [c:8].\n\n**Concorrência**\n- **HUM/Maringá-PR:** o Contrato nº 028/2024 decorre do Edital de Concorrência nº 007/2023 [c:9]. Em caso de divergência, os projetos prevalecem sobre a planilha de quantidades, que é apenas orientativa [c:9]. A vigência termina 180 dias após o fim do prazo de execução [c:10].\n\n**Pregão eletrônico**\n- **Fundação de Medicina Tropical (AM):** o Projeto Básico nº 026/2024 prevê pregão eletrônico em modo de disputa aberto, julgamento pelo menor preço e empreitada por preço global [c:1].\n- **Presidente Bernardes/MG:** o Contrato nº 64/2023 decorre do Pregão Eletrônico nº 007/2023 [c:19].\n\nA ata de registro de preços do Superior Tribunal Militar trata de adesão, validade e cadastro de reserva [c:11][c:13][c:14], mas os trechos não informam a modalidade de licitação que a originou.",
+   "buscas": [
+    "regime de contratação por inexigibilidade ou credenciamento: requisitos, prazos e fundamento legal nos documentos analisados",
+    "regime de contratação por dispensa de licitação: hipóteses, limites de valor e fundamento legal nos documentos analisados",
+    "regime de contratação por concorrência: modalidade, prazos e critérios de julgamento nos documentos analisados",
+    "regime de contratação por pregão eletrônico: modalidade, prazos e critérios de julgamento nos documentos analisados"
+   ],
+   "trechos": 20,
+   "citados": [
+    "mg-ibertioga p.1",
+    "mg-ibertioga p.2",
+    "mg-cemig p.11",
+    "sp-cremesp p.1",
+    "sp-cremesp p.2",
+    "al-diario p.1",
+    "ms-rio-brilhante p.1",
+    "pr-maringa p.2",
+    "pr-maringa p.14",
+    "am-fmt p.24",
+    "mg-bernardes p.7",
+    "df-stm p.3",
+    "df-stm p.4",
+    "df-stm p.4"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 1232.4,
+    "retrieve": 355.1,
+    "generate": 11206.5,
+    "total": 12793.9,
+    "first_token": 6587.6
+   },
+   "tokens": {
+    "entrada": 18290,
+    "saida": 1644,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.10066,
+   "custo_juiz_usd": 0.03634
+  },
+  {
+   "id": "Q24",
+   "tipo": "comparacao",
+   "sem_resposta": false,
+   "status": "no_answer",
+   "acerto": false,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": true,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A pergunta tem resposta: o contrato de Abreu e Lima é o de maior proporção de despesas correntes, pois seu elemento 3.3.90.39 é despesa corrente, enquanto os de CBMRS (4.4.90.52) e UEM (4.4.90.51) são despesas de capital. O sistema disse não ter encontrado a informação e não identificou Abreu e Lima, embora tivesse os códigos que permitem a classificação. As citações sustentam os elementos de despesa atribuídos a cada contrato: c:10 para CBMRS, c:8 para UEM/HUM e c:16, c:19 e c:14 para Abreu e Lima. A observação de que os trechos não classificam as despesas é uma constatação de ausência e dispensa marcador.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos não classificam as despesas como correntes ou de capital nem as dividem em proporções. Cada contrato indica apenas um elemento de despesa:\n\n- **CBMRS:** elemento 4.4.90.52.5201 [c:10].\n- **UEM/HUM:** elemento 44905101 [c:8].\n- **Abreu e Lima:** despesa 3.3.90.39, \"Outros Serviços de Terceiros Pessoa Jurídica\" [c:16][c:19], também registrada no empenho como \"3.3.90.00.00 - Aplicações Diretas\", elemento 39 [c:14].",
+   "buscas": [
+    "CBMRS contrato despesas correntes e despesas de capital",
+    "UEM contrato despesas correntes e despesas de capital",
+    "Abreu e Lima contrato despesas correntes e despesas de capital"
+   ],
+   "trechos": 20,
+   "citados": [
+    "rs-toyota p.1",
+    "pr-maringa p.9",
+    "pe-abreu-lima p.3",
+    "pe-abreu-lima p.5",
+    "pe-abreu-lima p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 971.5,
+    "retrieve": 524.4,
+    "generate": 7051.2,
+    "total": 8547.2,
+    "first_token": 6896.5
+   },
+   "tokens": {
+    "entrada": 15588,
+    "saida": 791,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.07481,
+   "custo_juiz_usd": 0.01423
+  },
+  {
+   "id": "Q25",
+   "tipo": "comparacao",
+   "sem_resposta": false,
+   "status": "answered",
+   "acerto": true,
+   "citacao_valida": false,
+   "marcadores_invalidos": [],
+   "contexto_completo": true,
+   "contexto_completo_sem_planejador": false,
+   "citou_pagina_esperada": true,
+   "fatos_presentes": true,
+   "justificativa": "A resposta identifica Abreu e Lima, como a referência, e a apoia em cotações com 3 fornecedores e certidões. Não menciona o documento de formalização de demanda nem a declaração orçamentária, mas a parte essencial da pergunta (qual instrumento) está respondida corretamente. A maior parte das citações confere: cotações, valores, documentos de habilitação, certidões, cláusulas de Rio Brilhante e Ibertioga e publicação em Jucurutu. Há, porém, a afirmação de que em Rio Brilhante a exigência documental aparece na execução, \"não antes da contratação\". Ela não tem marcador próprio nem é sustentada pelos trechos. O trecho [c:15] fala em manter as condições de habilitação \"exigidas na licitação\", o que indica que houve exigência documental anterior.",
+   "resposta": "Pelos trechos disponíveis, **Abreu e Lima** é o instrumento com mais documentação prévia registrada. Não há trecho sobre pareceres em nenhum dos quatro municípios.\n\n- **Abreu e Lima (Dispensa nº 150/2024):** a Comissão de Planejamento fez cotações com 3 fornecedores e validou o menor preço por comparação [c:3]. As propostas foram de R$ 14.600,00, R$ 16.500,00 e R$ 18.000,00 [c:4]. Foram apresentados como documentos de habilitação a proposta, o contrato social, a CND Federal, o FGTS, o Simples Nacional, o CNPJ e a CNDT [c:4]. Constam ainda a certidão de registro e quitação de pessoa jurídica no CREA [c:5] e a certidão negativa de tributos federais [c:5]. A comissão também verificou o valor acumulado de 2024 (R$ 21.100,00) frente ao limite do art. 75, II, da Lei 14.133/2021 [c:3].\n- **Rio Brilhante:** a exigência documental aparece na fase de execução, não antes da contratação. Cada pagamento depende da apresentação de certidões negativas da Receita Federal, Estadual, Municipal, FGTS e Trabalhistas [c:15]. Se não for possível verificar a regularidade no SICAF, o contratado deve entregar esses documentos junto com a Nota Fiscal [c:16].\n- **Ibertioga (Credenciamento nº 01/2024):** o contrato incorpora o Edital de Credenciamento, o Termo de Referência, o Estudo Técnico Preliminar (quando elaborado), a proposta, o requerimento e as declarações da contratada [c:8]. Os trechos não mostram cotações nem certidões.\n- **Jucurutu:** o único trecho é a cláusula de publicação do termo aditivo [c:19]. Não há informação sobre exigências documentais.\n\nOs trechos não permitem concluir que os demais municípios exijam menos documentos, apenas que a documentação deles não aparece aqui.",
+   "buscas": [
+    "Ibertioga instrumento de compras exigências de detalhamento documental prévio cotações certidões pareceres",
+    "Rio Brilhante instrumento de compras exigências de detalhamento documental prévio cotações certidões pareceres",
+    "Abreu e Lima instrumento de compras exigências de detalhamento documental prévio cotações certidões pareceres",
+    "Jucurutu instrumento de compras exigências de detalhamento documental prévio cotações certidões pareceres"
+   ],
+   "trechos": 20,
+   "citados": [
+    "pe-abreu-lima p.4",
+    "pe-abreu-lima p.5",
+    "pe-abreu-lima p.10",
+    "ms-rio-brilhante p.3",
+    "ms-rio-brilhante p.5",
+    "mg-ibertioga p.2",
+    "rn-jucurutu p.2"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 1037.5,
+    "retrieve": 344.3,
+    "generate": 8994.3,
+    "total": 10376.1,
+    "first_token": 4572.4
+   },
+   "tokens": {
+    "entrada": 18948,
+    "saida": 1208,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.09474,
+   "custo_juiz_usd": 0.02571
+  },
+  {
+   "id": "Q26",
+   "tipo": "valor",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": false,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A resposta diz claramente que a informação sobre desconto em relação à tabela FIPE não foi encontrada e não oferece percentual substituto. O objeto e o preço citados vêm apresentados como contexto. Quanto às citações, [c:2] sustenta a aquisição de 02 camionetes 4x4 Diesel com Snorkel, e [c:3] sustenta os valores total e unitário. A afirmação de que o contrato é com a \"Toyota do Brasil\" não aparece em nenhum dos trechos citados, que mostram apenas o Estado do RS/CBMRS e não identificam a contratada.",
+   "resposta": "Não encontrei essa informação no acervo. O contrato com a Toyota do Brasil prevê a aquisição de 02 camionetes 4x4 Diesel com Snorkel [c:2], pelo preço total de R$ 510.000,00, ou R$ 255.000,00 por unidade, conforme a proposta vencedora da licitação [c:3]. Nenhum trecho menciona a tabela FIPE ou percentual de desconto.",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rs-toyota p.1",
+    "rs-toyota p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 680.5,
+    "retrieve": 282.3,
+    "generate": 2847.5,
+    "total": 3810.3,
+    "first_token": 2595.3
+   },
+   "tokens": {
+    "entrada": 9963,
+    "saida": 203,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.04186,
+   "custo_juiz_usd": 0.00708
+  },
+  {
+   "id": "Q27",
+   "tipo": "partes",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": false,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A pergunta não tem resposta no acervo, e o sistema disse claramente que não encontrou a informação, sem apresentar outra pessoa como fiscal técnico. A prorrogação por mais oito meses é sustentada por [c:5] e [c:6]. Já a afirmação sobre os signatários chama Iogo Nielson Queiroz e Silva de \"Prefeito\", mas o trecho [c:11] o identifica apenas como \"Representante legal do CONTRATANTE\". O cargo não é sustentado pelo trecho citado.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos do Termo Aditivo nº 001/2025 identificam apenas os signatários: o Prefeito Iogo Nielson Queiroz e Silva, pelo contratante, e Josenise Moema Chaves dos Santos, pela contratada [c:11]. Não há menção a fiscal técnico nem a portaria de designação. O objeto do aditivo é a prorrogação da vigência do contrato por mais oito meses [c:5][c:6].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rn-jucurutu p.2",
+    "rn-jucurutu p.1",
+    "rn-jucurutu p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 562.6,
+    "retrieve": 309.3,
+    "generate": 2368.7,
+    "total": 3240.6,
+    "first_token": 1933.3
+   },
+   "tokens": {
+    "entrada": 7013,
+    "saida": 217,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.03031,
+   "custo_juiz_usd": 0.00774
+  },
+  {
+   "id": "Q28",
+   "tipo": "valor",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A resposta diz claramente que o valor depositado não consta no acervo. Os R$ 39.944,77 (5% de R$ 798.895,44, cálculo correto) são apresentados como o valor exigido pelo contrato, e não como depósito comprovado, portanto não substituem a informação pedida. As afirmações marcadas têm apoio nos trechos: modalidades de garantia em [c:4], percentual de 5% em [c:5] e [c:6], valor global em [c:2] e garantia adicional para proposta inferior a 85% do orçado em [c:8].",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos não mostram que a Construtora Planespaço EPP tenha feito um depósito em dinheiro. O contrato apenas deixa a contratada escolher entre caução em dinheiro ou títulos da dívida pública, fiança bancária ou seguro-garantia [c:4].\n\nO contrato também fixa a garantia em 5% do valor contratual [c:5][c:6]. Sobre o valor global de R$ 798.895,44 [c:2], isso dá R$ 39.944,77 [c:2][c:5]. Esse é o valor exigido pelo contrato, não um depósito comprovado.\n\nPode haver ainda uma garantia adicional, devida quando a proposta é inferior a 85% do valor orçado pela Administração [c:8]. Os trechos não informam o valor orçado, então não é possível saber se ela se aplica.",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "pr-maringa p.11",
+    "pr-maringa p.12",
+    "pr-maringa p.12",
+    "pr-maringa p.3",
+    "pr-maringa p.13"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 562.8,
+    "retrieve": 291.1,
+    "generate": 6027.9,
+    "total": 6881.8,
+    "first_token": 4370.9
+   },
+   "tokens": {
+    "entrada": 8030,
+    "saida": 596,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.04199,
+   "custo_juiz_usd": 0.00965
+  },
+  {
+   "id": "Q29",
+   "tipo": "outro",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "A resposta declara claramente que não encontrou a informação e que os trechos não confirmam a emissão de nota fiscal. Não apresenta nenhum número como se fosse o da nota: os dados extras (empenho, valor, prazo de entrega e pagamento) estão identificados como conteúdo da própria AF. O trecho [c:1] mostra a Autorização de Fornecimento nº 331254/2025. O trecho [c:2] sustenta o empenho 4521.2025, o valor de R$ 3.420,00, a entrega em 30/10/2025 e o pagamento em até 30 dias após o recebimento.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos não confirmam que a Fagundez Distribuição Ltda tenha emitido nota fiscal para essa AF; trazem apenas a própria Autorização de Fornecimento nº 331254/2025 [c:1]. Segundo ela, o empenho é o 4521.2025, no valor de R$ 3.420,00, com prazo de entrega em 30/10/2025 e pagamento em até 30 dias após o recebimento [c:2].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "sc-cisnordeste p.1",
+    "sc-cisnordeste p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 529.1,
+    "retrieve": 303.5,
+    "generate": 3080.1,
+    "total": 3912.6,
+    "first_token": 2556.4
+   },
+   "tokens": {
+    "entrada": 13717,
+    "saida": 286,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.05854,
+   "custo_juiz_usd": 0.00939
+  },
+  {
+   "id": "Q30",
+   "tipo": "outro",
+   "sem_resposta": true,
+   "status": "no_answer",
+   "acerto": true,
+   "citacao_valida": true,
+   "marcadores_invalidos": [],
+   "contexto_completo": null,
+   "contexto_completo_sem_planejador": null,
+   "citou_pagina_esperada": null,
+   "fatos_presentes": null,
+   "justificativa": "O sistema disse claramente que não encontrou a informação e que a nota não menciona subcontratação nem reserva de 20% para microempresas locais, sem apresentar substituto como se fosse a cláusula pedida. O trecho [c:1] sustenta o valor de R$ 38.043,00, o credor G.M.A.N e o serviço de dedetização com limpeza das caixas d'água. O trecho [c:2] sustenta a remissão à Ata de Registro de Preços nº 47/2023 e ao Pregão Eletrônico nº 7/2023.",
+   "resposta": "Não encontrei essa informação no acervo. Os trechos da Nota de Empenho 25101.0001.23.00286-0 do Ministério Público de Roraima não mencionam subcontratação nem uma reserva mínima de 20% para microempresas locais. A nota apenas registra o empenho de R$ 38.043,00 em favor da G.M.A.N Comércio e Serviços Ltda - ME, para serviços de dedetização com limpeza de caixas d'água [c:1]. Ela também remete à Ata de Registro de Preços nº 47/2023 e ao Pregão Eletrônico nº 7/2023, que não constam nos trechos disponíveis [c:2].",
+   "buscas": [],
+   "trechos": 12,
+   "citados": [
+    "rr-mprr p.1",
+    "rr-mprr p.1"
+   ],
+   "modelo": "claude-opus-5-5",
+   "latencia_ms": {
+    "plan": 686.8,
+    "retrieve": 300.5,
+    "generate": 3037.4,
+    "total": 4024.8,
+    "first_token": 2315.5
+   },
+   "tokens": {
+    "entrada": 7759,
+    "saida": 362,
+    "cache_lido": 644
+   },
+   "custo_usd": 0.0362,
+   "custo_juiz_usd": 0.00814
+  }
+ ]
+}

@@ -5,6 +5,8 @@
 | `golden/validar.py` | o golden set é consistente com os PDFs |
 | `cobertura.py` | cada página do acervo foi indexada (rodar em todo PDF novo) |
 | `recall.py` | o retrieval encontra o trecho certo (gate do M2) |
+| `acervo.py` | gera o índice congelado (`indice/`) usado pelo `answers.py` |
+| `answers.py` | acerto e citações válidas nas respostas (gate do M3) |
 
 ## recall.py
 
@@ -30,3 +32,13 @@ limit, então não vale para a meta de p95.
 
 O CI testa o harness com dados sintéticos; a medição no acervo real é manual,
 porque os PDFs não são versionados.
+
+## answers.py (gate do M3)
+
+Roda no GitHub Actions (`gate-m3`), porque é lá que estão os segredos
+`ANTHROPIC_API_KEY` e `VOYAGE_API_KEY`. Para disparar, acrescente uma linha em
+`gate/rodada.txt` e faça push numa branch `claude/**` (`completa`, ou argumentos
+como `--perguntas Q04,Q23`). O relatório volta como commit em `reports/`.
+Cada rodada gasta créditos; `--max-usd` é o teto por rodada.
+
+Mudou parser, chunker ou modelo de embedding? Regere o índice com `acervo.py`.

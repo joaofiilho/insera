@@ -1,0 +1,78 @@
+name: gate-m3
+
+# Gasta créditos das APIs: só roda quando disparado de propósito, pelo botão ou
+# alterando eval/gate/rodada.txt. Nunca a cada push.
+on:
+  workflow_dispatch:
+    inputs:
+      argumentos:
+        description: "Argumentos de eval/answers.py (vazio = as 30 perguntas)"
+        required: false
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: ["eval/gate/rodada.txt"]
+
+permissions:
+  contents: write # grava o relatório na branch
+
+concurrency:
+  group: gate-m3-${{ github.ref }}
+
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: insera
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-retries 30
+    env:
+      INSERA_DATABASE_OWNER_URL: postgresql+psycopg://postgres:postgres@localhost:5432/insera
+      INSERA_DATABASE_URL: postgresql+psycopg://insera_api:insera-dev-only@localhost:5432/insera
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Banco
+        run: |
+          psql postgresql://postgres:postgres@localhost:5432/insera -v ON_ERROR_STOP=1 \
+            -f infra/postgres/init.sql
+          uv run alembic -c packages/db/alembic.ini upgrade head
+      - name: Avaliação
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INSERA_VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+          ENTRADA: ${{ inputs.argumentos }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "falta o segredo ANTHROPIC_API_KEY"; exit 1; }
+          test -n "$INSERA_VOYAGE_API_KEY" || { echo "falta o segredo VOYAGE_API_KEY"; exit 1; }
+          if [ "$EVENTO" = push ]; then
+            ENTRADA="$(grep -v '^#' eval/gate/rodada.txt | grep -v '^$' | tail -1 || true)"
+          fi
+          if [ "$EVENTO" = push ] && [ -z "$ENTRADA" ]; then
+            echo "rodada.txt sem linha de argumentos: nada a rodar"; exit 0
+          fi
+          [ "$ENTRADA" = completa ] && ENTRADA=""
+          read -r -a args <<< "$ENTRADA"
+          uv run python eval/answers.py --out "eval/reports/m3-${GITHUB_SHA::7}" "${args[@]}"
+      - name: Guardar o relatório na branch
+        if: always()
+        run: |
+          [ -d eval/reports ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f eval/reports # ignorado por padrão: só o do CI é versionado
+          git diff --cached --quiet && exit 0
+          git commit -m "Relatório da avaliação ${GITHUB_SHA::7}"
+          git push
