@@ -9,13 +9,17 @@ temporário, e passa cada resposta por um juiz. Gasta dinheiro a cada execução
 Precisa de banco migrado (INSERA_DATABASE_OWNER_URL e INSERA_DATABASE_URL),
 INSERA_VOYAGE_API_KEY e ANTHROPIC_API_KEY.
 
-Critérios, fixados antes da primeira medição:
+Critérios:
 
 * acerto: o juiz considera a resposta correta; nas 9 sem resposta, considera que
   o sistema reconheceu a falta sem inventar. Gate: >= 70% das 30.
-* citação válida: todo marcador aponta para um trecho enviado ao modelo,
-  resposta afirmativa cita ao menos um, e o juiz considera que os trechos
-  citados sustentam o que foi afirmado. Gate: 100% das respostas.
+* citação válida (estrutural): todo marcador aponta para um trecho enviado ao
+  modelo e resposta afirmativa cita ao menos um. Gate: 100% das respostas.
+* citação sustentada: além disso, o juiz considera que os trechos citados
+  sustentam o que foi afirmado. Gate: >= 90% das respostas.
+
+Antes da primeira medição o gate exigia 100% de sustentação; Felix mudou para o
+critério acima em 2026-12-21, depois de ver os resultados (docs/adr/0005).
 """
 
 from __future__ import annotations
@@ -44,6 +48,7 @@ from recall import Fonte, _owner, percentil  # noqa: E402
 from validar import carregar, normalizar  # noqa: E402
 
 GATE_ACERTO = 0.70
+GATE_SUSTENTADA = 0.90
 
 JUIZ_SYSTEM = """\
 Você avalia a resposta de um sistema de perguntas sobre contratos. Julgue só o \
@@ -148,7 +153,8 @@ async def avaliar_pergunta(
         "sem_resposta": pergunta["sem_resposta"],
         "status": resposta.status.value,
         "acerto": bool(nota["correta"]) and completa,
-        "citacao_valida": estrutural and bool(nota["citacoes_sustentam"]),
+        "citacao_valida": estrutural,
+        "citacao_sustentada": estrutural and bool(nota["citacoes_sustentam"]),
         "marcadores_invalidos": list(resposta.invalid_markers),
         "contexto_completo": None
         if pergunta["sem_resposta"]
@@ -195,6 +201,7 @@ def resumir(itens: Sequence[dict[str, Any]]) -> dict[str, Any]:
         "acerto_respondiveis": taxa(respondiveis),
         "acerto_recusas": taxa([q for q in itens if q.get("sem_resposta")]),
         "citacoes_validas": taxa(itens, "citacao_valida"),
+        "citacoes_sustentadas": taxa(itens, "citacao_sustentada"),
         "contexto_completo": taxa(com_fontes, "contexto_completo"),
         "contexto_completo_sem_planejador": taxa(com_fontes, "contexto_completo_sem_planejador"),
         "acerto_com_contexto_completo": taxa([q for q in com_fontes if q["contexto_completo"]]),
@@ -211,6 +218,15 @@ def resumir(itens: Sequence[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def passou_no_gate(resumo: dict[str, Any]) -> bool:
+    validas = resumo["citacoes_validas"]
+    return bool(
+        resumo["acerto"]["taxa"] >= GATE_ACERTO
+        and validas["ok"] == validas["de"]
+        and resumo["citacoes_sustentadas"]["taxa"] >= GATE_SUSTENTADA
+    )
+
+
 def markdown(rel: dict[str, Any]) -> str:
     r = rel["resumo"]
     linhas = [f"# Avaliação de respostas ({rel['config']['commit']})", ""]
@@ -224,14 +240,14 @@ def markdown(rel: dict[str, Any]) -> str:
             linhas.append(f"| {nome} | {v} |")
     linhas += ["", "## Falhas", ""]
     for q in rel["perguntas"]:
-        if q["acerto"] and q["citacao_valida"]:
+        if q["acerto"] and q["citacao_sustentada"]:
             continue
         if "erro" in q:
             linhas.append(f"- **{q['id']}**: erro: {q['erro']}")
             continue
         linhas.append(
             f"- **{q['id']}** ({q['tipo']}): acerto={q['acerto']},"
-            f" citação={q['citacao_valida']}, contexto completo={q['contexto_completo']},"
+            f" sustentada={q['citacao_sustentada']}, contexto completo={q['contexto_completo']},"
             f" status={q['status']}. {q['justificativa']}"
         )
     return "\n".join(linhas) + "\n"
@@ -277,6 +293,7 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
                     "sem_resposta": p["sem_resposta"],
                     "acerto": False,
                     "citacao_valida": False,
+                    "citacao_sustentada": False,
                 }
                 if gasto >= args.max_usd:
                     itens.append(falha | {"erro": "não rodou: teto de gasto atingido"})
@@ -308,7 +325,6 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
     itens.sort(key=lambda q: q["id"])
     resumo = resumir(itens)
     completo = escolhidas is None and not any("erro" in q for q in itens)
-    validas = resumo["citacoes_validas"]
     return {
         "config": {
             "commit": os.environ.get("GITHUB_SHA", "local")[:7],
@@ -318,9 +334,7 @@ async def avaliar(args: argparse.Namespace) -> dict[str, Any]:
             "planejador": None if args.sem_planejador else args.planejador,
             "juiz": args.juiz,
         },
-        "gate": (resumo["acerto"]["taxa"] >= GATE_ACERTO and validas["ok"] == validas["de"])
-        if completo
-        else None,
+        "gate": passou_no_gate(resumo) if completo else None,
         "resumo": resumo,
         "perguntas": itens,
     }
