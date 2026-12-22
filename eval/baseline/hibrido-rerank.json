@@ -1,0 +1,342 @@
+{
+ "config": {
+  "modo": "hybrid",
+  "modelo": "voyage-4",
+  "max_tokens": 500,
+  "cabecalho": true,
+  "parser": "pdfplumber-3",
+  "reranker": "rerank-3",
+  "top_k": 12,
+  "vector_candidates": 40,
+  "lexical_candidates": 40,
+  "rrf_k": 60,
+  "vector_weight": 1.0,
+  "lexical_weight": 1.0,
+  "rerank_candidates": 40
+ },
+ "chunks": 830,
+ "perguntas_avaliadas": 21,
+ "falhas_de_ingestao": 0,
+ "metricas": {
+  "recall@5": 0.8095238095238095,
+  "recall@12": 0.9047619047619048,
+  "mrr": 0.8015873015873015
+ },
+ "metricas_sem_falhas_de_ingestao": {
+  "recall@5": 0.8095238095238095,
+  "recall@12": 0.9047619047619048,
+  "mrr": 0.8015873015873015
+ },
+ "latencia_ms": {
+  "p50": 381.6,
+  "p95": 565.0
+ },
+ "perguntas": [
+  {
+   "id": "Q01",
+   "tipo": "valor",
+   "posicoes": [
+    1
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "mg-ibertioga p.3"
+   ]
+  },
+  {
+   "id": "Q02",
+   "tipo": "valor",
+   "posicoes": [
+    1
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "rj-inpi p.1"
+   ]
+  },
+  {
+   "id": "Q03",
+   "tipo": "valor",
+   "posicoes": [
+    4
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "rj-marinha p.1"
+   ]
+  },
+  {
+   "id": "Q04",
+   "tipo": "valor",
+   "posicoes": [
+    1
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "rs-toyota p.1"
+   ]
+  },
+  {
+   "id": "Q05",
+   "tipo": "valor",
+   "posicoes": [
+    1
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "sc-cisnordeste p.2"
+   ]
+  },
+  {
+   "id": "Q06",
+   "tipo": "prazo_vigencia",
+   "posicoes": [
+    1
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "pr-maringa p.3"
+   ]
+  },
+  {
+   "id": "Q07",
+   "tipo": "prazo_vigencia",
+   "posicoes": [
+    1
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "rn-jucurutu p.1"
+   ]
+  },
+  {
+   "id": "Q09",
+   "tipo": "prazo_vigencia",
+   "posicoes": [
+    1,
+    2
+   ],
+   "ingestao": [
+    null,
+    null
+   ],
+   "fontes": [
+    "ms-rio-brilhante p.2",
+    "ms-rio-brilhante p.11"
+   ]
+  },
+  {
+   "id": "Q11",
+   "tipo": "partes",
+   "posicoes": [
+    3
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "pe-abreu-lima p.1"
+   ]
+  },
+  {
+   "id": "Q12",
+   "tipo": "partes",
+   "posicoes": [
+    4
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "rs-toyota p.1"
+   ]
+  },
+  {
+   "id": "Q13",
+   "tipo": "partes",
+   "posicoes": [
+    4
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "sc-cisnordeste p.1"
+   ]
+  },
+  {
+   "id": "Q14",
+   "tipo": "partes",
+   "posicoes": [
+    4
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "rn-jucurutu p.1"
+   ]
+  },
+  {
+   "id": "Q16",
+   "tipo": "multa",
+   "posicoes": [
+    1,
+    9
+   ],
+   "ingestao": [
+    null,
+    null
+   ],
+   "fontes": [
+    "pr-maringa p.23",
+    "pr-maringa p.24"
+   ]
+  },
+  {
+   "id": "Q17",
+   "tipo": "reajuste",
+   "posicoes": [
+    1
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "rj-inpi p.2"
+   ]
+  },
+  {
+   "id": "Q18",
+   "tipo": "reajuste",
+   "posicoes": [
+    1,
+    3
+   ],
+   "ingestao": [
+    null,
+    null
+   ],
+   "fontes": [
+    "ms-rio-brilhante p.4",
+    "ms-rio-brilhante p.3"
+   ]
+  },
+  {
+   "id": "Q19",
+   "tipo": "rescisao",
+   "posicoes": [
+    1
+   ],
+   "ingestao": [
+    null
+   ],
+   "fontes": [
+    "rs-toyota p.5"
+   ]
+  },
+  {
+   "id": "Q21",
+   "tipo": "comparacao",
+   "posicoes": [
+    3,
+    1
+   ],
+   "ingestao": [
+    null,
+    null
+   ],
+   "fontes": [
+    "pr-maringa p.3",
+    "rj-inpi p.2"
+   ]
+  },
+  {
+   "id": "Q22",
+   "tipo": "comparacao",
+   "posicoes": [
+    2,
+    1
+   ],
+   "ingestao": [
+    null,
+    null
+   ],
+   "fontes": [
+    "rj-inpi p.1",
+    "sc-cisnordeste p.2"
+   ]
+  },
+  {
+   "id": "Q23",
+   "tipo": "comparacao",
+   "posicoes": [
+    null,
+    null,
+    12,
+    1
+   ],
+   "ingestao": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "fontes": [
+    "mg-ibertioga p.1",
+    "ms-rio-brilhante p.1",
+    "pr-maringa p.1",
+    "am-fmt p.24"
+   ]
+  },
+  {
+   "id": "Q24",
+   "tipo": "comparacao",
+   "posicoes": [
+    2,
+    8,
+    4
+   ],
+   "ingestao": [
+    null,
+    null,
+    null
+   ],
+   "fontes": [
+    "rs-toyota p.1",
+    "pr-maringa p.10",
+    "pe-abreu-lima p.4"
+   ]
+  },
+  {
+   "id": "Q25",
+   "tipo": "comparacao",
+   "posicoes": [
+    1,
+    null
+   ],
+   "ingestao": [
+    null,
+    null
+   ],
+   "fontes": [
+    "pe-abreu-lima p.5",
+    "ms-rio-brilhante p.3"
+   ]
+  }
+ ]
+}
